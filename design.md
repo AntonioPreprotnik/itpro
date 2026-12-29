@@ -60,7 +60,7 @@ A short timeline shows where the first clue was, what the player tried, and what
 A cable, a switch, a desk, a car and Marko must look as if the same person made them on the same day. **Nothing in the world is drawn more realistically than the rest.**
 
 - **Everything consists of boxes.** No round pipes, no smooth curves, no soft shapes. A cable has a square cross-section and bends in short straight pieces. A coffee cup is square. Marko is made of boxes.
-- **Only two block sizes.** Big things (walls, furniture, cars, people) sit on a grid of 1/16 metre. Small things (devices, plugs, cables, tools, phone) sit on a grid of half a centimetre. Nothing in between and nothing finer.
+- **Only two block sizes.** Big things (walls, furniture, cars, people) sit on a grid of 1/16 metre. Small things (devices, plugs, cables, tools, phone) sit on a grid of half a centimetre. Nothing in between and nothing finer. If the hands need to see something smaller, such as the eight wires in a plug, it is shown as a large model in a close view, built from the same blocks.
 - **Flat colours only,** all from one palette. No photos, no scratches, no wood grain, no brushed metal, no shine or mirror effects. Metal is a grey, glass is a light blue you can see through.
 - **All edges are the same:** sharp, without outlines.
 - **The same light falls on everything.** No thing has its own effects. Only port lights, screens and lamps glow.

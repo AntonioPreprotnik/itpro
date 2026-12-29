@@ -11,7 +11,8 @@ For Claude Code. This document says **with which tools and in which order** the 
 | **Godot 4.5 or later, .NET edition** | The game. Renderer Forward+ | From godotengine.org, the download marked **.NET**. The normal edition can't run C# |
 | **.NET SDK 8 or later**, 64 bit | Builds the C# parts | From dotnet.microsoft.com |
 | **Jint**, NuGet package | Runs the network simulation inside the program | `dotnet add package Jint` in the folder with the `.csproj` |
-| **Blender** through MCP | The models, exported as `.glb` | |
+| **Blender** through MCP | The models, exported as `.glb` | Blender and its MCP connection for Claude Code |
+| **Godot** through MCP | Starting the game, screenshots, looking into scenes | A Godot MCP connection for Claude Code |
 | **Git with LFS** | One commit for each approved step | `git lfs install` once after installing |
 | **Node.js** | Only for the quick network test while building. It is not part of the game | |
 
@@ -25,7 +26,7 @@ For Claude Code. This document says **with which tools and in which order** the 
 | `core/` | The network simulation | Only for a real fault, and only with a test that shows it |
 | `test/day1.test.js` | Plays day 1 without 3D | Add checks. Never remove one to make it pass |
 | `src/Network.cs` | The way from C# to the network. Knows nothing about Godot | Extend it |
-| `reference/winbox/` | The look of WinBox: eight pictures, all colours and sizes in `look.json`, and `winbox-lab.js` with titles and details. Only to look at, nothing in it is run | no |
+| `reference/winbox/` | The look of WinBox 4.5: seven pictures and `look.json`, which says what was measured on the real program and what is only assumed. `winbox-lab.js` has titles and details. Only to look at, nothing in it is run | Correct what is assumed when there is a real picture |
 | `assets/icons/winbox/`, `assets/fonts/` | The icons and fonts of WinBox, ready for Godot. The icons are white, so that Godot can colour them | Add more in the same style |
 
 **Read `design.md` only where you need it:**
@@ -51,7 +52,9 @@ For Claude Code. This document says **with which tools and in which order** the 
 
 ## 4. The network: `src/Network.cs`
 
-The simulation is written in JavaScript (`core/`, `clients.js`, `hq-setup.js`). Jint runs these files inside the program. This was tested on 29 December 2026 with a native C# program: all checks passed.
+The simulation is written in JavaScript (`core/`, `clients.js`, `hq-setup.js`). Jint runs these files inside the program.
+
+**Tested on 29 December 2026:** a C# program without Godot, .NET 10 on Linux, Jint built from its source; all checks passed. **Not tested:** inside Godot, on Windows, with .NET 8 and with the finished NuGet package. Step 0 tests that.
 
 - In Godot: `new Network(path => FileAccess.GetFileAsString("res://" + path))`.
 - Building a new network takes about 2 seconds, loading a saved one 0.2. Build it in the background while the title screen is visible. Plugging in a cable takes about 20 milliseconds.
@@ -128,8 +131,8 @@ net.Opens("pc-you", "crm");                  // true. Also "mail"
 ## 7. The screens
 
 - PC and phone are Godot interfaces made of Control nodes. Show them on the monitor in 3D through a SubViewport, and full screen as soon as the player sits down. It is the same interface both times.
-- Give the PC one theme file for colours, fonts and window frames, so that all programs look like one Windows.
-- **WinBox looks exactly as in the lab.** The pictures in `reference/winbox/` are the target. Turn `look.json` into one Godot theme and take every colour, size and font from there.
+- Two themes: one for Windows (desktop, taskbar, settings, terminal, mail, CRM), one for WinBox. WinBox doesn't look like a Windows program inside, only its outer frame does.
+- **WinBox looks like the real WinBox 4.5.** The target is the real program first, then the pictures in `reference/winbox/`. Turn `look.json` into one Godot theme and take every colour, size and font from there. If a real picture and the reference differ, the real one counts.
 - **Check it by comparing:** open the same window as in the picture, take a screenshot at 1280 x 760, put both side by side, and correct the difference.
 - **What is in the windows** comes from data: `Json("Lab.MENU")` gives the menus, `core/schema.js` the fields and columns. Write one list window and one form window that build themselves from that, not a window for every menu.
 - The CRM and mail are also Godot interfaces that only look like pages in a browser window. Whether they open is decided by `Opens`.
