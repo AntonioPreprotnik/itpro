@@ -1,0 +1,20 @@
+# Godot 4
+.godot/
+.import/
+*.translation
+export/
+builds/
+export_credentials.cfg
+
+# Web page addon: contains a whole browser, too big for GitHub. Name and version are in README.md
+addons/godot_cef/
+
+# Blender backups
+*.blend1
+*.blend2
+
+# Node, system, editors
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/

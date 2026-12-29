@@ -1,0 +1,43 @@
+// Plays day 1 in the network core, without any 3D. Run: node test/day1.test.js
+const { World } = require('../hq-setup.js'); let bad = 0;
+const is = (what, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + what + (ok ? '' : `: ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`)); };
+const w = new World(); is('all settings accepted', w.errors, []);
+console.log('--- 8:00, before the player does anything');
+is("Marko's PC has 199", w.address('pc-boss'), '10.100.10.199'); is('Marko opens the CRM', w.opens('pc-boss', 'crm'), true); is('Marko has internet', w.ping('pc-boss', '1.1.1.1'), 4);
+for (const c of ['cam-entrance', 'cam-parking', 'cam-server']) is(c + ' has a picture', w.picture(c), true);
+is('your PC has no light', w.light('pc-you:nic'), false); is('the CRM does not open', w.opens('pc-you', 'crm'), false);
+console.log('--- the steps');
+let a = w.plug('pc-you:nic', 'wall:7'); is('scene 2: still dark', w.light('pc-you:nic'), false);
+w.plug('panel:7', 'hq-lan:ether7'); is('scene 3: light on both ends', [w.light('pc-you:nic'), w.light('hq-lan:ether7')], [true, true]);
+is('scene 4: address 198', w.address('pc-you'), '10.100.10.198'); is('ping router', w.ping('pc-you', '10.100.10.1'), 4); is('ping internet', w.ping('pc-you', '1.1.1.1'), 4);
+is('CRM and mail open', [w.opens('pc-you', 'crm'), w.opens('pc-you', 'mail')], [true, true]);
+w.joinWifi('guest'); is('R16 guest Wi-Fi: internet yes, CRM no', [w.ping('phone-you', '1.1.1.1'), w.opens('phone-you', 'crm')], [4, false]);
+w.joinWifi('staff'); is('scene 5: phone has 197', w.address('phone-you'), '10.100.10.197'); is('phone has internet', w.ping('phone-you', '1.1.1.1'), 4);
+is('scene 6: WinBox reaches the router and both switches', ['10.100.10.1', '10.100.99.2', '10.100.99.3'].map(x => w.winbox('pc-you', x)), [true, true, true]);
+is('leases in WinBox', w.sim.leases('hq-gw').filter(l => l.status === 'bound' && /^10\.100\.10\./.test(l.address)).map(l => l.address).sort(), ['10.100.10.197', '10.100.10.198', '10.100.10.199']);
+console.log('--- when something else happens');
+const again = f => { const x = new World(); f(x); return x; };
+let x = again(x => { x.plug('pc-you:nic', 'wall:8'); }); is('R04 socket 08: light, workbench address, no internet, no CRM', [x.light('pc-you:nic'), x.address('pc-you').startsWith('10.100.40.'), x.ping('pc-you', '1.1.1.1'), x.opens('pc-you', 'crm')], [true, true, 0, false]);
+x = again(x => { x.plug('pc-you:nic', 'wall:7'); x.plug('panel:2', 'hq-lan:ether7'); }); is('R05 empty number: no light', [x.light('pc-you:nic'), x.light('hq-lan:ether7')], [false, false]);
+x = again(x => { x.plug('pc-you:nic', 'wall:7'); x.plug('panel:7', 'hq-poe:ether7'); }); is('R06, R07 PoE switch: light, 169.254', [x.light('pc-you:nic'), x.address('pc-you').startsWith('169.254.')], [true, true]);
+x = again(x => { x.plug('pc-you:nic', 'wall:7'); x.plug('panel:7', 'hq-lan:ether12'); }); is('R08 other LAN port works', x.opens('pc-you', 'crm'), true);
+x = again(x => { x.plug('pc-you:nic', 'wall:7'); x.plug('panel:7', 'hq-gw:ether5'); }); is('R09 router port: no light', x.light('pc-you:nic'), false);
+x = again(x => { x.plug('hq-lan:ether15', 'hq-lan:ether16'); }); is('R10 loop: the office keeps working', x.opens('pc-boss', 'crm'), true);
+x = again(x => { x.unplug('hq-lan:ether1'); }); is("R11 Marko's cable", x.ping('pc-boss', '1.1.1.1'), 0);
+x = again(x => { x.unplug('hq-poe:ether10'); }); is('R12 camera cable: only that camera', ['cam-parking', 'cam-entrance'].map(c => x.picture(c)), [false, true]);
+x = again(x => { x.unplug('server:nic'); }); is('R13 server cable: CRM down, internet fine', [x.opens('pc-boss', 'crm'), x.ping('pc-boss', '1.1.1.1')], [false, 4]);
+x = again(x => { x.cord('hq-poe', false); }); is('R14 PoE switch without power: cameras dark, office fine', [x.picture('cam-entrance'), x.opens('pc-boss', 'crm')], [false, true]);
+x.cord('hq-poe', true); is('power back: cameras return', x.picture('cam-entrance'), true);
+x = again(x => { x.cord('provider', false); }); is("provider's box off: router answers, internet doesn't", [x.ping('pc-boss', '10.100.10.1'), x.ping('pc-boss', '1.1.1.1')], [4, 0]);
+is('cameras cannot reach the internet', w.sim.connect('cam-entrance', '1.1.1.1', { proto: 'icmp' }).ok, false);
+is('guests cannot reach WinBox', (w.joinWifi('guest'), w.winbox('phone-you', '10.100.30.1')), false);
+console.log('--- what players also do');
+x = again(x => { x.joinWifi('staff'); x.plug('pc-you:nic', 'wall:7'); x.plug('panel:7', 'hq-lan:ether7'); }); is('phone first: phone 198, PC 197', [x.address('phone-you'), x.address('pc-you')], ['10.100.10.198', '10.100.10.197']);
+x = new World(); is('a taken port refuses a second cable', [x.plug('panel:7', 'hq-lan:ether1'), x.address('pc-boss')], [null, '10.100.10.199']);
+x = new World(); { const id = x.plug('pc-you:nic'); is('one end in, other in the hand', x.light('pc-you:nic'), false); is('second end', x.put(id, 'hq-lan:ether9') && x.light('pc-you:nic'), true); x.unplug('pc-you:nic'); x.unplug('hq-lan:ether9'); is('cable is free again', x.cables.has(id), false); }
+x = new World(); x.plug('pc-you:nic', 'wall:7'); x.plug('panel:7', 'hq-lan:ether7'); x.joinWifi('staff'); x.clock(1, 9, 30); x.cord('server', false);
+{ const y = World.load(x.save()); is('saved and loaded: the same', [y.address('pc-you'), y.address('phone-you'), y.opens('pc-you', 'crm'), y.save() === x.save()], ['10.100.10.198', '10.100.10.197', false, true]); y.cord('server', true); is('and it goes on', y.opens('pc-you', 'crm'), true); }
+x = new World(); x.clock(1, 9, 12); x.unplug('hq-lan:ether1'); is('the log shows the time of the game', /09:12:00/.test(x.terminal('hq-lan', '/log/print').join()), true);
+is('the player may look', x.terminal('hq-gw', '/ip/address/print').length > 5, true); is('but not change', x.terminal('hq-gw', '/ip/address/remove 0'), ['failure: not enough permissions (9)']);
+x.setUser('full'); is('from day 2 on he may', x.terminal('hq-gw', '/ip/dns/set servers=9.9.9.9'), []);
+console.log(bad ? bad + ' FAILED' : 'all good'); process.exit(bad ? 1 : 0);

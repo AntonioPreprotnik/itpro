@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MikroTik network lab</title>
+<meta name="claude:search" content="A practice simulator for MikroTik RouterOS. You manage a fictional company with three offices and eight security cameras through a WinBox-style window manager and a terminal, follow 12 lessons, watch the first five lessons solved by a narrator who explains everything to beginners, solve 16 fault tickets, watch a camera wall and a monitoring screen, and trace packets hop by hop. Similar to a network emulator or helpdesk game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="app.css">
+<style>
+body{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#top{display:flex;align-items:center;gap:6px 18px;padding:8px 16px;background:#17181a;color:#f1f2f3;flex-wrap:wrap}
+#top h1{font-size:17px;white-space:nowrap}
+#nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+#nav button{flex:none;display:flex;align-items:center;gap:7px;background:none;border:0;color:#c3c7cc;min-height:40px;padding:6px 12px;white-space:nowrap;border-radius:5px}
+#nav button:hover{color:#fff}
+#nav button[aria-current]{background:#ff6a1f;color:#160800;font-weight:600}
+#wrap{display:grid;grid-template-columns:minmax(0,1fr) 370px;min-height:0}
+#view{overflow:auto;min-height:0}
+#side{border-left:1px solid var(--line);background:var(--panel);overflow:auto;min-height:0}
+#boot{padding:40px 20px}
+@media(max-width:1040px){
+#top{padding:6px 10px}#top h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#nav button{padding:6px 11px}#nav svg{display:none}
+#wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+#side{order:-1;border-left:0;border-bottom:1px solid var(--line);max-height:46vh}}
+</style>
+</head>
+<body>
+<header id="top"><h1>MikroTik network lab</h1><nav id="nav" aria-label="Views"></nav></header>
+<div id="wrap">
+<main id="view" tabindex="-1"><p id="boot">Starting three offices, four routers and eight cameras.</p></main>
+<aside id="side" aria-label="Current mission"></aside>
+</div>
+<script src="schema.js"></script>
+<script src="engine.js"></script>
+<script src="config.js"></script>
+<script src="cli.js"></script>
+<script src="network.js"></script>
+<script src="lessons.js"></script>
+<script src="tickets-a.js"></script>
+<script src="tickets-b.js"></script>
+<script src="ui.js"></script>
+<script src="winbox.js"></script>
+<script src="map.js"></script>
+<script src="cameras.js"></script>
+<script src="monitor.js"></script>
+<script src="tracer.js"></script>
+<script src="autoplay-boards.js"></script>
+<script src="autoplay-boards-basics.js"></script>
+<script src="autoplay-boards-l0.js"></script>
+<script src="autoplay-l0.js"></script>
+<script src="voice/l0.js"></script>
+<script src="autoplay-l1.js"></script>
+<script src="voice/l1.js"></script>
+<script src="autoplay-boards-l2.js"></script>
+<script src="autoplay-l2.js"></script>
+<script src="voice/l2.js"></script>
+<script src="autoplay-boards-l3.js"></script>
+<script src="autoplay-l3.js"></script>
+<script src="voice/l3.js"></script>
+<script src="autoplay-boards-l4.js"></script>
+<script src="autoplay-l4.js"></script>
+<script src="voice/l4.js"></script>
+<script src="autoplay-boards-l5.js"></script>
+<script src="autoplay-l5.js"></script>
+<script src="voice/l5.js"></script>
+<script src="autoplay-boards-late.js"></script>
+<script src="autoplay-kit.js"></script>
+<script src="autoplay-l6.js"></script>
+<script src="voice/l6.js"></script>
+<script src="autoplay-l7.js"></script>
+<script src="voice/l7.js"></script>
+<script src="autoplay-l8.js"></script>
+<script src="voice/l8.js"></script>
+<script src="autoplay-l9.js"></script>
+<script src="voice/l9.js"></script>
+<script src="autoplay-l10.js"></script>
+<script src="voice/l10.js"></script>
+<script src="autoplay-l11.js"></script>
+<script src="voice/l11.js"></script>
+<script src="autoplay-l12.js"></script>
+<script src="voice/l12.js"></script>
+<script src="autoplay-t01.js"></script>
+<script src="voice/t01.js"></script>
+<script src="autoplay-stage.js"></script>
+<script src="autoplay.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
