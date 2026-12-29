@@ -21,7 +21,10 @@ One section for each program or device page in the game. WinBox has its own fold
 | Mail like SOGo 5 | web page | known, colours exact |
 | AnyDesk | Windows program | known from version 7. The current one is 9.8 |
 | Windows, Android | system | take screenshots of the real ones |
-| Printer, UPS, provider's box, password manager, intercom | | **maker not decided yet. Ask before building** |
+| KeePassXC | Windows program | known, colours exact. Pictures from 2.7, the current one is 2.8 |
+| HP LaserJet Pro MFP 4102 | web page | menus known, **look not seen yet** |
+| APC Network Management Card 3, UPS | web page | menus known, **look not seen yet** |
+| 2N IP Verso 2.0, intercom | web page | menus known, **look not seen yet** |
 | Ramp software, ordering website | our own | no real one to copy |
 
 ## Tiandy camera, web page
@@ -99,3 +102,37 @@ Picture: [main window](https://support.anydesk.com/docs/anydesk-overview).
 - Light window. Title row with tabs, "New Session" first. Below it one long field for the address of the other PC.
 - In the middle "Your Address" with the own number in red.
 - Below it: News, Favorites, Recent Sessions, Discovered. Known PCs are tiles with a small picture of their desktop.
+
+## KeePassXC, Windows program
+
+Pictures: [docs/images](https://github.com/keepassxreboot/keepassxc/tree/develop/docs/images), above all `database_view.png`, `edit_entry.png`, `open_database.png`. Colours: `src/gui/styles/light/LightStyle.cpp`.
+
+**Exact:** window `#f7f7f7`, lists `#f9f9f9`, every second row `#ecf3e8`, selected row `#507f1f` with white text, selected group, window not active `#a6be8e`, buttons `#d4d5dd`, text `#1d1d20`, grey text `#71727d`.
+
+- Normal Windows title bar, menu Database, Entries, Groups, Tools, View, Help. Below it one row of icons, on the right the search field.
+- **Left:** tree of groups, below it Searches and Tags. **Right:** the list with Title, Username, URL, Created, Modified, below it the selected entry with General, Advanced, Autotype. The password shows as dots with an eye beside it.
+- **Edit entry:** on the left Entry, Advanced, Icon, Auto-Type. Fields Title, Username, Password (with buttons for making one and for the eye), URL, Tags, Expires, Notes. OK is green.
+- **Start:** Create Database, Open Database, Import File, and the recent databases. Opening one needs the main password.
+
+## Printer, HP LaserJet Pro MFP 4102, web page
+
+HP calls it Embedded Web Server. Text: [user guide, chapter 8](https://www.manualowl.com/m/Hewlett-Packard/LaserJet-Pro-MFP-4101-4104dw/Manual/668715?page=91).
+
+- Opened with the address of the printer, which its own display shows. Tabs on top, the entries of the tab on the left.
+- **Tools:** Product Information, Reports, Utilities, Backup and Restore, Printer Restart. **Settings:** Printer Updates, Power Management, Preferences, Supplies, Control Panel Customization, Security, Email Alerts, Restore Defaults, Firewall. **Networking:** with IPv4 Configuration. More tabs on page 90 of the guide.
+
+## UPS, APC Network Management Card 3, web page
+
+Text: [user guide](https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/86d39569c3ef4aada1d3656d93ec32bc/apc-network-management-card-3-manual).
+
+- Gets its address by DHCP. First login `apc` / `apc`, then a new password must be set.
+- **Home:** alarms, the latest events, More Events. The state (No Alarms, Warning, Critical) is at the upper right of every page.
+- **Menus:** Status (UPS, Outlet Groups, Battery System, Universal I/O, Network), Control (UPS, Outlet Groups, Security, Network), Configuration, Tests, Logs, About.
+
+## Intercom, 2N IP Verso 2.0, web page
+
+Text: [configuration manual](https://www.2n.com/en-US/download-manual/169840-3_1).
+
+- Gets its address by DHCP. First login `Admin` / `2n`, then a new password must be set before anything else can be changed.
+- **Menus:** Directory, Calling, Calls, Access, Integration, Customization, System.
+- **Address:** System > Network Connection > Basic Settings: DHCP on or off, address, mask, gateway, DNS. Changing to a fixed address restarts it.

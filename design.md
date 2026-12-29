@@ -238,7 +238,7 @@ If nobody holds the camera when the last screw comes out, it falls. On concrete 
 | Online mail, like SOGo | Read and reply |
 | Easy7 Smart Client Express | One program for the Tiandy cameras of all clients: watch live, search recordings, add devices |
 | Browser | Web pages of cameras and recorders, CRM, mail, ordering website |
-| Password manager (proposal) | Passwords, kept out of the CRM |
+| KeePassXC (proposal) | Password manager. Passwords are kept out of the CRM |
 | Ordering website | Order parts, with specifications and delivery time |
 | Ramp software | Our own program for all ramps |
 | AnyDesk | Work on a client's PC |
@@ -612,12 +612,25 @@ The Wi-Fi exam: 40 access points over 500 by 300 metres. Distance, obstacles and
 ### Equipment
 Few models, used again everywhere: RB5009 and CCR2004 routers, CRS328 (PoE), CRS326 (LAN switch at HQ) and CRS317 switches, cAP ax access points, one outdoor access point, one wireless bridge, one LTE router.
 
-**Cameras and recorders are Tiandy**, in different models: dome, bullet, a movable one, and one for number plates. They are set up on their own web page. (which models: open)
+| Other devices | Model |
+|---|---|
+| Camera under a ceiling | Tiandy TC-C34KS, dome |
+| Camera on a wall inside | Tiandy TC-C38XN, turret |
+| Camera outside, also for number plates | Tiandy TC-C387N, bullet |
+| Camera that can be moved | Tiandy TC-H3C3C |
+| Recorder, up to 10 cameras | Tiandy TC-R3110 |
+| Recorder, more than 10 cameras | Tiandy TC-R3440 |
+| Printer | HP LaserJet Pro MFP 4102 |
+| UPS | APC Smart-UPS with Network Management Card 3 |
+| Intercom at the ramps | 2N IP Verso 2.0 |
+
+The models only decide how things look and which pages they have. Another one of the same maker is just as good.
+
+**The provider's box** has lights and ports, but no page for the player. It belongs to the provider: if its light is red, he calls them.
 
 **Every program and every device page looks and works like the real one.** Same place, same names, same steps. Nothing is simplified so that it fits the game. What the player can't use here is still visible.
 
 ## 9. Open questions
 
 1. The lines for days 2 and 3. The jobs from day 4 are written as we go.
-2. Which Tiandy models, and the makers of printer, UPS, provider's box, intercom and password manager.
-3. What the settings menu offers: volume, mouse speed, text size, pause.
+2. What the settings menu offers: volume, mouse speed, text size, pause.
