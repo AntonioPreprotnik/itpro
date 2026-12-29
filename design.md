@@ -1,6 +1,6 @@
 # ITpro: game design
 
-**ITpro** is the game, **smallbigIT** is the company you work for. This document describes the world: what it looks like, what is in it, and how it behaves. With which tools it is built is in `instructions.md`.
+**ITpro** is the game, **smallbigIT** is the company you work for. This document describes the world: what it looks like, what is in it, and how it behaves. How it is built is in `instructions.md`.
 
 Points marked **(proposal)** come from Claude and are not confirmed. Everything else was decided by Antonio or accepted by him.
 
@@ -8,7 +8,7 @@ Points marked **(proposal)** come from Claude and are not confirmed. Everything 
 
 You are the new IT technician at smallbigIT, a small company that looks after networks, cameras and ramps for its clients. You see the world in first person. The world is blocky and simple, but the work is real: cables, switches, routers, cameras, addresses.
 
-- **Purpose:** onboarding for new employees. They learn WinBox in the "MikroTik network lab" first, then do the job here.
+- **Purpose:** an internal training tool, for the onboarding of new employees. It is not sold. They learn WinBox in the "MikroTik network lab" first, then do the job here.
 - **Goal:** start with 4 clients and win all 20 before the last day.
 - **The player is the only employee.** At smallbigIT there is Marko the White, the boss, and you, nobody else. No colleagues, one desk.
 - **Core choice in every job:** fix it remotely, or drive there?
@@ -17,7 +17,7 @@ You are the new IT technician at smallbigIT, a small company that looks after ne
 1. **Realism first.** If a button, menu or tool doesn't exist in real life, it doesn't exist in the game. A wrong habit learned here is worse than a missing feature.
 2. **Everything explained once**, in plain words, when the player first touches it.
 3. **You only walk or drive when there is something to see, touch or decide.** (proposal)
-4. **All data is invented.** No real client, person, address, number plate or password. No logos of real companies. Tools the player has to learn keep their real names (WinBox, RouterOS); before the game is sold or shown in public, MikroTik has to agree to that.
+4. **All data is invented.** No real client, person, address, number plate or password. No logos of real companies. Tools the player has to learn keep their real names (WinBox, RouterOS).
 5. **No 230 V work.** The right answer is always to call an electrician. (proposal)
 6. **Sites are as close to real ones as possible:** rooms, racks, cable routes, devices and habits.
 7. **Everything is in English:** devices and texts.
@@ -317,20 +317,164 @@ A large screen on the wall shows all clients, green or red, and since when. The 
 There are no tickets at the start. The boss teaches, then steps back a little more each day.
 
 ### Day 1: connect your PC and phone
-The full dialogue is in `day1.md`. In short:
+The PC is on, but the CRM and mail don't open. By the end of the day the PC and phone are connected, and the player has seen why each step was needed. If something is plugged in wrong, it simply doesn't work, and the boss shows how to see why.
 
-The PC is on, but the CRM and mail don't open.
-1. Fetch a patch cable from the closet.
-2. PC to wall socket **07**. Still nothing.
-3. Server room: the socket ends at patch panel 07. A second cable goes from there to port 7 of the LAN switch.
-4. The port light turns green. The cable is good, but that says nothing about the internet yet.
-5. `ipconfig` shows `10.100.10.198`. The boss explains who gave out that address.
-6. Ping the router, then an address on the internet.
-7. The CRM and mail open. First mail: a welcome from the boss.
-8. Phone: join the staff Wi-Fi, check the address, switch off mobile data, test again, write to the boss.
-9. The boss shows both devices in WinBox. The player only looks.
+#### How to read the lines
+- **B** = Marko the White, the boss, in the RPG box with his face. One row = one box, 140 characters at most.
+- **K** = key hint, a small box without a face.
+- **R** = what he says when something else happens. Each R line comes once, the second time only its last sentence.
+- **Done when:** the goal is really reached, no matter in which order. If the player is faster than the boss, the finished steps are skipped (R20).
+- Between the boxes, the current task stands in one short line under the clock.
+- No clock runs on this day, and nothing costs happiness.
 
-No clock and no reprimand on day 1. If something is plugged in wrong, it simply doesn't work, and the boss shows how to see why.
+**At the start:** 8:00, player at the front door, boss in the entrance. PC switched on, not connected. Panel 07 is free. The boss's PC has the address 10.100.10.199. RouterOS gives out addresses from the top of the range downwards, so the next ones are 198 and 197. Phone: mobile data on, Wi-Fi not set up.
+
+**Placeholders:** `{pc}` and `{phone}` are the real addresses at that moment, `{pc-end}` and `{phone-end}` only their last number. In the normal order that is 10.100.10.198 and 10.100.10.197. If somebody connects the phone first, it is the other way round.
+
+#### Scene 1: arrival
+Task: *Follow the boss to your desk.* Done when: the CRM page was opened and failed.
+
+| Line | When | Text |
+|---|---|---|
+| K01 | start | W A S D: walk. Mouse: look around. E: next. |
+| B01 | start | Good morning, and welcome to smallbigIT. I'm Marko, the boss. You are the whole IT department. |
+| B02 | at the desk | This is your desk. The computer is new, and nobody has connected it yet. |
+| K02 | at the desk | E: sit down. Hold Esc for one second: stand up. |
+| B03 | sitting | Open the CRM. That is our program with all clients and all jobs. |
+| B04 | page fails | It doesn't open, because it runs on our server, and your computer can't reach the server yet. |
+| B05 | then | A computer needs two things to talk to others: a connection and an address. The connection comes first. |
+
+The browser shows its normal error page, "This site can't be reached".
+
+#### Scene 2: the cable
+Task: *Connect the PC to wall socket 07.* Done when: a cable runs from the PC to socket 07.
+
+| Line | When | Text |
+|---|---|---|
+| B06 | standing | Go to the closet and take a patch cable. That is a network cable with a finished plug at both ends. |
+| B07 | in the closet | Take the 3 metre one. Better a bit too long than too short. |
+| K03 | in the closet | E: pick up. I: inventory. Left click there: left hand. Right click: right hand. |
+| B08 | cable in hand | Never bend it hard. Inside are eight thin wires, and one broken wire is enough to cause trouble. |
+| B09 | then | Plug one end into the computer and the other into wall socket 07, next to your desk. |
+| K04 | at the PC | Mouse button: use the thing in that hand. E on a plug: pull it out. |
+| B10 | both ends in | Now look at the small light next to the plug. It is dark. Something is missing, and it isn't at your desk. |
+
+#### Scene 3: the server room
+Task: *Connect panel 07 to port 7 of the LAN switch.* Done when: the PC has a link to the LAN switch.
+
+| Line | When | Text |
+|---|---|---|
+| B11 | then | Come to the server room. Every wall socket in this office is the end of a cable that comes from there. |
+| B12 | at the rack | This row of numbers is the patch panel. Number 07 is the other end of your wall socket, nothing more. |
+| B13 | then | Below it is the LAN switch. A switch connects the devices in a building, so that they can talk to each other. |
+| B14 | then | The second switch also sends power through the cable. That one is for cameras. We get to it tomorrow. |
+| B15 | then | Take a short patch cable from the hook next to the rack. Plug it from panel 07 to port 7 on the LAN switch. |
+| B16 | then | A port is simply one of these holes. Same number on both sides, so that anybody can find a cable quickly. |
+| B17 | light on | Wait a moment. There, green. It means that both ends hear each other. |
+| B18 | then | It says nothing about the internet. Many people see green and go home too early. |
+| B19 | then | Leave the other cables alone. Behind every cable is somebody's work, and when you pull it, somebody stops. |
+
+After the click, 2 seconds of nothing, then the light.
+
+#### Scene 4: the address
+Task: *Test from near to far.* Done when: both pings were answered and the CRM is open.
+
+| Line | When | Text |
+|---|---|---|
+| B20 | sitting | Open the terminal. That is the window where you type commands. Type ipconfig and press Enter. |
+| B21 | output | Your computer has the address {pc}. Every device in a network needs its own, like a house number. |
+| B22 | then | You didn't type it in. It came by itself, from a service called DHCP that hands out free addresses. |
+| B23 | then | DHCP runs on our router. The router is the box that connects our office with the rest of the world. |
+| B24 | then | Its address is 10.100.10.1. In your window the line is called Default Gateway. |
+| B25 | then | Type ping 10.100.10.1. Ping sends a small message and waits for an answer. |
+| B26 | 4 replies | Four answers. So the cable, the switch and the router are fine. That is half of the way. |
+| B27 | then | Now type ping 1.1.1.1. That is a computer far away on the internet. |
+| B28 | 4 replies | It answers too. With only the first answer, the fault would be behind our router and not at your desk. |
+| B29 | then | Cable, light, address, router, internet. Always in this order. It finds almost every fault. |
+| K06 | then | Mark a text here with the mouse and right-click: Make a note. N: notepad. |
+| B30 | then | That order is worth a note. Now open the CRM again. |
+| B31 | page opens | There they are, our four clients. A lawyers' office, a school, a factory and a mall. |
+
+A mail arrives:
+
+> **From:** Marko
+> **Subject:** Welcome
+>
+> Good that you can read this. It means your cable works.
+> Your accounts are ready: CRM, mail and WinBox.
+> There is coffee in the kitchen. The machine is not on the network, so if it breaks, it isn't your fault.
+
+#### Scene 5: the phone
+Task: *Connect your phone to the staff Wi-Fi.* Done when: Wi-Fi Staff is connected, mobile data is off and a message was sent.
+
+| Line | When | Text |
+|---|---|---|
+| B32 | mail read | Now your phone. It has no cable, so it needs Wi-Fi. |
+| K05 | then | P: phone. |
+| B33 | then | The white box on the ceiling is the access point. It does the same as a wall socket, only by radio. |
+| B34 | then | Open Settings, then Wi-Fi, and choose smallbigIT Staff. The password is coffee-at-eight. |
+| B35 | then | I tell you that in person. Passwords don't belong in mails or on notes on the screen. |
+| B36 | connected | Tap the network. Your phone has {phone}. Same street as your computer, only another house number. |
+| B37 | then | Now switch off mobile data. That is the internet from the phone company. |
+| B38 | then | Phones change over to it without telling you. With it on, you never know what you are really testing. |
+| B39 | data off | Write me a message. Anything you like. |
+
+The boss answers in the chat: "Got it. That came over our Wi-Fi."
+
+#### Scene 6: a look into WinBox
+Task: *Look at the list of addresses.* Done when: the player has opened IP > DHCP Server > Leases.
+
+| Line | When | Text |
+|---|---|---|
+| B40 | sitting | One last thing. Open WinBox. That is the program for all our routers and switches. |
+| B41 | connected | Click IP, then DHCP Server, then Leases. That is the list of all addresses the router has given out. |
+| B42 | list open | {pc-end} is your computer, {phone-end} is your phone. You brought both of them in today. |
+| B43 | then | Only look. One wrong click in here can cut off a whole company. Tomorrow I show you how to do it safely. |
+| B44 | then | That's all for today. Tomorrow we get your tools ready. If you forget something, call me and I'll say it again. |
+
+Screen: "Day 1 done", then the look back: what was connected, in which order, and how long each step took.
+
+#### When something else happens
+
+| Line | What the player does | What really happens | The boss says |
+|---|---|---|---|
+| R01 | takes a fibre cable | plug doesn't fit | That is fibre. It carries light instead of electricity, and its plug doesn't fit here. Take a patch cable. |
+| R02 | takes cable from the reel | no plugs on it | That one has no plugs yet. We make those tomorrow. Take a patch cable from the hook. |
+| R03 | 0.5 metre cable at the desk | doesn't reach | Too short. A cable must never be under tension. Take the 3 metre one. |
+| R04 | PC into socket 08 | green light, address 10.100.40.x, no internet | Green, but 08 is your workbench for new devices. It has no internet on purpose. Yours is 07. |
+| R05 | cable into an empty panel number | no light | No light. Nothing is connected at the other end of that number. Yours is 07. |
+| R06 | panel 07 into the PoE switch | light, no address from DHCP | The light is on, but that is the other switch. Its free ports belong to no network. Use the LAN switch. |
+| R07 | `ipconfig` shows 169.254.x.x | nobody answered | 169.254 means: I asked for an address, and nobody answered. The computer made this one up by itself. |
+| R08 | panel 07 into another LAN port | works | It works there too. But our rule is the same number on both sides. Move it to port 7. |
+| R09 | cable into the router | no light, port is disabled | No light. The free ports on the router are switched off, so that nobody plugs in by accident. Use the LAN switch. |
+| R10 | both ends into one switch | switch blocks one port | Both ends are in the same switch. That is a loop. Ours blocks it, many cheap ones don't. Pull it out. |
+| R11 | pulls the boss's cable | his PC is offline | My internet just went off. Put that cable back where it was. |
+| R12 | pulls a camera cable | camera goes dark | One camera is gone. Put the cable back. Look at the number next to it. |
+| R13 | pulls the server cable | CRM and mail are down | Now the CRM is down. Put that cable back where it was. |
+| R14 | pulls a power cord | that device goes off and starts again later | That was the power. Plug it back in and wait. Such a device needs a minute or two to start. |
+| R15 | types a command wrong | the normal error of the terminal | The terminal takes every letter seriously. Check it: the word, then a space, then the address. |
+| R16 | joins the guest Wi-Fi | internet works, CRM doesn't | That is the network for visitors. It has internet, but it can't see our CRM. Choose Staff. |
+| R17 | wrong Wi-Fi password | phone can't connect | All small letters, with two hyphens: coffee-at-eight. |
+| R18 | writes with mobile data on | message goes out, but not over Wi-Fi | It arrived, but over the phone company. Switch off mobile data and write again. |
+| R19 | tries to change something in WinBox | no permission, account may only read | Your account can only look today. That is on purpose. |
+| R24 | tries to note the Wi-Fi password | "Make a note" is grey | Not the password. That one stays in your head, or in the password manager. |
+| R20 | is faster than the boss | step already done | You have done this before. Good, then we go on. |
+| R21 | leaves through the front door | door opens, car is locked | The car stays here today. First you get a network. |
+| R22 | does nothing for one minute | nothing | (repeats the last line that contains the task) |
+| R23 | does nothing for two minutes | the boss walks to the right place | Follow me, I'll show you where. |
+
+#### Calling the boss on day 1
+He stands beside you, so he doesn't pick up: his phone rings in the room. From day 2 on, a call opens a list, and he repeats the lines given here:
+
+| You choose | Lines |
+|---|---|
+| What is the patch panel for? | B12 |
+| What does a switch do? | B13, B14 |
+| What does the green light mean? | B17, B18 |
+| Where does my address come from? | B21, B22, B23 |
+| How do I use ping? | B25, B26, B28 |
+| In which order do I search for a fault? | B29 |
+| Why switch off mobile data? | B37, B38 |
 
 ### Day 2: the tools (proposal)
 1. The CRM and the first case: the entrance camera at the lawyers' office is dead.
@@ -408,32 +552,30 @@ Example, only to show the form:
 
 ### All 20 clients
 
-| No. | Client | Contact | Drive (min) | Recommended by | Cameras | Access points | Switches | Ramp | WAN video | What makes it hard |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 101 | Lawyers' office | Jasna Perkov, lawyer | 10 | from the start | 2 | 1 | 1 |  |  | There is no spare for anything. If the switch dies, the whole office stops. |
-| 102 | School | Dubravka Lisak, head teacher | 15 | from the start | 8 | 4 | 2 |  |  | Open wall sockets. Sooner or later a pupil plugs both ends of one cable into the wall. |
-| 103 | CNC factory | Stipe Grgas, owner | 25 | from the start | 6 | 2 | 2 |  | camera 3, camera 4 | Old PCs in the machines, dust, and motors that disturb copper cable. That is why the hall is connected by fibre. |
-| 104 | Mall | Robert Vidas, manager | 15 | from the start | 24 | 6 | 5 | yes | recorder 2 | Everything goes through one main switch. There is no second one. |
-| 105 | Notary | Božidar Hren, notary | 10 | Lawyers' office | 2 | 1 | 1 |  |  | The copy has run every night for years, and nobody has ever tried to restore one. |
-| 106 | Accountant | Mirela Tomac, owner | 10 | Lawyers' office | 2 | 1 | 1 |  |  | Two people work from home through a WireGuard tunnel to the office. Their home networks are part of the problem. |
-| 107 | Kindergarten | Anita Pavlek, head | 15 | School | 3 | 2 | 1 |  |  | Nobody there knows anything about computers. All descriptions on the phone are wrong but friendly. |
-| 108 | Library | Vlasta Rukavec, librarian | 20 | School | 3 | 2 | 1 |  |  | Thick stone walls eat the Wi-Fi, and strangers sit at the public PCs all day. |
-| 109 | Sports hall | Dražen Kolak, caretaker | 20 | School | 9 | 3 | 1 | yes | recorder, camera 2, camera 3 | The access points hang 9 metres up. A ladder is not enough, you need a lift platform and a date. |
-| 110 | Metal workshop | Zvonko Bakar, owner | 30 | CNC factory | 4 | 2 | 1 |  | recorder | A connection drops for seconds whenever somebody welds. The cable runs next to the power line. |
-| 111 | Haulage company | Nikolina Šimac, dispatcher | 30 | CNC factory | 8 | 3 | 2 | yes | recorder | The gate is more than 100 metres of cable away, so it has its own switch and a fibre in the ground. Diggers love it. |
-| 112 | Quarry | Ante Buljan, foreman | 45 | CNC factory | 8 | 2 | 3 |  |  | Crusher and pit hang on two wireless bridges. Dust on the antenna or a new heap of stone in between, and they are gone. |
-| 113 | Sawmill | Josip Hodak, owner | 45 | CNC factory | 6 | 2 | 1 |  | camera 2, camera 3 | The kiln alarm must get out at night too. A quiet phone can mean that the alarm itself is broken. |
-| 114 | Restaurant | Lucija Barun, owner | 15 | Mall | 3 | 2 | 1 |  | recorder | If the kitchen printer fails, no order arrives. And the fault may be in the mall network, which you look after as well. |
-| 115 | Cinema | Filip Zorko, manager | 15 | Mall | 5 | 2 | 1 |  |  | Films are huge files that arrive at night. If the line is slow, Friday has no premiere. |
-| 116 | Supermarket | Sanja Lovrek, branch manager | 15 | Mall | 7 | 3 | 1 |  |  | All 24 ports: 23 are used. The next device needs a second switch, and somebody will bring a cheap one from home. |
-| 117 | Hotel | Teo Marinac, manager | 15 | Mall | 16 | 16 | 5 | yes |  | Guests must not see each other. And every complaint is about the Wi-Fi, even when their phone is the problem. |
-| 118 | Dental clinic | Goran Petrak, dentist | 20 | Accountant | 2 | 1 | 1 |  |  | The X-ray software runs only on one old Windows version. Updating it is not your decision. |
-| 119 | Cold store | Igor Matijaš, shift leader | 35 | Haulage company | 8 | 4 | 1 |  | recorder, camera 8 | Normal cameras and cables do not like minus 25. If the temperature alarm cannot get out, a lorry load of food is lost. |
-| 120 | Campsite | Nives Orlić, owner | 120 | Hotel | 8 | 40 | 9 | yes | camera 8 | Distance, trees, metal caravans and people. Too few access points leave holes, too many disturb each other. |
+| No. | Client | Contact | Drive (min) | Recommended by | What makes it hard |
+|---|---|---|---|---|---|
+| 101 | Lawyers' office | Jasna Perkov, lawyer | 10 | from the start | There is no spare for anything. If the switch dies, the whole office stops. |
+| 102 | School | Dubravka Lisak, head teacher | 15 | from the start | Open wall sockets. Sooner or later a pupil plugs both ends of one cable into the wall. |
+| 103 | CNC factory | Stipe Grgas, owner | 25 | from the start | Old PCs in the machines, dust, and motors that disturb copper cable. That is why the hall is connected by fibre. |
+| 104 | Mall | Robert Vidas, manager | 15 | from the start | Everything goes through one main switch. There is no second one. |
+| 105 | Notary | Božidar Hren, notary | 10 | Lawyers' office | The copy has run every night for years, and nobody has ever tried to restore one. |
+| 106 | Accountant | Mirela Tomac, owner | 10 | Lawyers' office | Two people work from home through a WireGuard tunnel to the office. Their home networks are part of the problem. |
+| 107 | Kindergarten | Anita Pavlek, head | 15 | School | Nobody there knows anything about computers. All descriptions on the phone are wrong but friendly. |
+| 108 | Library | Vlasta Rukavec, librarian | 20 | School | Thick stone walls eat the Wi-Fi, and strangers sit at the public PCs all day. |
+| 109 | Sports hall | Dražen Kolak, caretaker | 20 | School | The access points hang 9 metres up. A ladder is not enough, you need a lift platform and a date. |
+| 110 | Metal workshop | Zvonko Bakar, owner | 30 | CNC factory | A connection drops for seconds whenever somebody welds. The cable runs next to the power line. |
+| 111 | Haulage company | Nikolina Šimac, dispatcher | 30 | CNC factory | The gate is more than 100 metres of cable away, so it has its own switch and a fibre in the ground. Diggers love it. |
+| 112 | Quarry | Ante Buljan, foreman | 45 | CNC factory | Crusher and pit hang on two wireless bridges. Dust on the antenna or a new heap of stone in between, and they are gone. |
+| 113 | Sawmill | Josip Hodak, owner | 45 | CNC factory | The kiln alarm must get out at night too. A quiet phone can mean that the alarm itself is broken. |
+| 114 | Restaurant | Lucija Barun, owner | 15 | Mall | If the kitchen printer fails, no order arrives. And the fault may be in the mall network, which you look after as well. |
+| 115 | Cinema | Filip Zorko, manager | 15 | Mall | Films are huge files that arrive at night. If the line is slow, Friday has no premiere. |
+| 116 | Supermarket | Sanja Lovrek, branch manager | 15 | Mall | All 24 ports: 23 are used. The next device needs a second switch, and somebody will bring a cheap one from home. |
+| 117 | Hotel | Teo Marinac, manager | 15 | Mall | Guests must not see each other. And every complaint is about the Wi-Fi, even when their phone is the problem. |
+| 118 | Dental clinic | Goran Petrak, dentist | 20 | Accountant | The X-ray software runs only on one old Windows version. Updating it is not your decision. |
+| 119 | Cold store | Igor Matijaš, shift leader | 35 | Haulage company | Normal cameras and cables do not like minus 25. If the temperature alarm cannot get out, a lorry load of food is lost. |
+| 120 | Campsite | Nives Orlić, owner | 120 | Hotel | Distance, trees, metal caravans and people. Too few access points leave holes, too many disturb each other. |
 
 Restaurant, cinema and supermarket are inside the mall building. The notary and accountant are above the lawyers.
-
-**Totals:** 134 cameras (95 stored, 29 live only, 10 for number plates), 21 recorders, 99 access points, 20 routers, 41 switches, 5 sites with ramps.
 
 ## 8. Network rules, the same at every client
 
@@ -473,4 +615,3 @@ Few models, used again everywhere: RB5009 and CCR2004 routers, CRS328 (PoE), CRS
 
 1. The lines for days 2 and 3. The jobs from day 4 are written as we go.
 2. What the settings menu offers: volume, mouse speed, text size, pause.
-3. "ITPro" is already the name of an IT news site and of training products. Fine inside the company; check it before the game is sold.

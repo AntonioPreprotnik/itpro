@@ -4,27 +4,28 @@ For Claude Code. This document says **with which tools and in which order** the 
 
 ## 1. Tools
 
-| Tool | For what |
-|---|---|
-| **Godot 4.5 or later**, renderer Forward+ | The game |
-| **Blender** through MCP | The models, exported as `.glb` |
-| **Godot CEF**, addon from the Asset Library | Shows web pages on surfaces in 3D: the screens of the PC and phone. Not tested in this project yet |
-| **Node.js** | Runs the network test |
-| **Git with LFS** | One commit for each approved step |
+**ITpro is a native Windows program.** No browser, no web pages, no web export, no server. Everything on the screens in the game, WinBox too, is drawn by Godot itself.
+
+| Tool | For what | Install |
+|---|---|---|
+| **Godot 4.5 or later, .NET edition** | The game. Renderer Forward+ | From godotengine.org, the download marked **.NET**. The normal edition can't run C# |
+| **.NET SDK 8 or later**, 64 bit | Builds the C# parts | From dotnet.microsoft.com |
+| **Jint**, NuGet package | Runs the network simulation inside the program | `dotnet add package Jint` in the folder with the `.csproj` |
+| **Blender** through MCP | The models, exported as `.glb` | |
+| **Git with LFS** | One commit for each approved step | `git lfs install` once after installing |
+| **Node.js** | Only for the quick network test while building. It is not part of the game | |
 
 ## 2. Files
 
 | File | What it is | May you change it? |
 |---|---|---|
 | `design.md` | The world | Only after asking. Points marked (proposal) are not confirmed |
-| `day1.md` | Every line of day 1 with its trigger | Texts: no. Triggers: only after asking |
 | `clients.js` | HQ and 20 clients: rooms, devices, networks, people | Add what is missing. Keep the rest |
 | `hq-setup.js` | The running network of HQ, and the class `World` | Extend it. Keep the names of the functions |
 | `core/` | The network simulation | Only for a real fault, and only with a test that shows it |
 | `test/day1.test.js` | Plays day 1 without 3D | Add checks. Never remove one to make it pass |
-| `test/browser.html` | Shows that everything also runs in a web page | no |
-| `plans.html` | Drawings of all buildings, reads `clients.js` | no |
-| `from-lab/` | WinBox windows as a web page, to be reused | Copy from it. Not playable by itself |
+| `src/Network.cs` | The way from C# to the network. Knows nothing about Godot | Extend it |
+| `reference/winbox-lab.js` | How WinBox looked in the lab: window titles, closed fields, toolbar. Only to read, it is never run | no |
 
 **Read `design.md` only where you need it:**
 
@@ -34,6 +35,7 @@ For Claude Code. This document says **with which tools and in which order** the 
 | models, light, colours, sound | 3 |
 | keys, hands, items, PC and laptop | 4 |
 | HQ, rack, closet, phone, programs | 5 |
+| day 1: every line, trigger and mistake | 6 |
 | dialogue box and notepad | 3 |
 | clients, happiness, jobs | 7 |
 | addresses, networks, equipment | 8 |
@@ -46,10 +48,14 @@ For Claude Code. This document says **with which tools and in which order** the 
 4. **Say what doesn't work.** Don't hide a problem behind a pretty picture.
 5. **Commit only after a step was approved.** The repository is public: nothing real goes into it, no screenshots of real systems either.
 
-## 4. The network: `World`
+## 4. The network: `src/Network.cs`
 
-In Node: `const { World } = require('./hq-setup.js')`.
-In a web page, load in this order: `core/engine.js`, `core/schema.js`, `core/config.js`, `core/cli.js`, `clients.js`, `hq-setup.js`. Then `new ITpro.World()`. `test/browser.html` shows it.
+The simulation is written in JavaScript (`core/`, `clients.js`, `hq-setup.js`). Jint runs these files inside the program. This was tested on 29 December 2026 with a native C# program: all checks passed.
+
+- In Godot: `new Network(path => FileAccess.GetFileAsString("res://" + path))`.
+- Building a new network takes about 2 seconds, loading a saved one 0.2. Build it in the background while the title screen is visible. Plugging in a cable takes about 20 milliseconds.
+- After that, call it from one thread only.
+- **For the Windows export:** add `*.js` to the filter for non-resource files, otherwise the simulation is missing in the finished program.
 
 An end of a cable is written `thing:port`:
 
@@ -62,40 +68,41 @@ An end of a cable is written `thing:port`:
 | `hq-poe:ether8` | port 8 of the PoE switch |
 | `hq-gw:ether4` | port 4 of the router |
 
-```js
-const w = new World();                      // 8:00 on day 1: HQ runs, the player's PC is not connected
-const id = w.plug('pc-you:nic');            // one end in, the other end is in the hand
-w.put(id, 'wall:7');                        // the other end into the wall socket
-w.light('pc-you:nic');                      // false: nothing is connected at the panel yet
-w.plug('panel:7', 'hq-lan:ether7');         // both ends at once
-w.light('pc-you:nic');                      // true
-w.address('pc-you');                        // '10.100.10.198'
-w.ping('pc-you', '1.1.1.1');                // 4 = four answers of four
-w.opens('pc-you', 'crm');                   // true. Also 'mail'
+```csharp
+var net = new Network(path => FileAccess.GetFileAsString("res://" + path));  // 8:00 on day 1
+int? cable = net.Plug("pc-you:nic");         // one end in, the other end is in the hand
+net.Put(cable.Value, "wall:7");              // the other end into the wall socket
+net.Light("pc-you:nic");                     // false: nothing is connected at the panel yet
+net.Plug("panel:7", "hq-lan:ether7");        // both ends at once
+net.Light("pc-you:nic");                     // true
+net.Address("pc-you");                       // "10.100.10.198"
+net.Ping("pc-you", "1.1.1.1");               // 4 = four answers of four
+net.Opens("pc-you", "crm");                  // true. Also "mail"
 ```
 
 | Function | What it does |
 |---|---|
-| `plug(a, b)` | New cable. Returns its number, or `null` if a port is taken. Without `b` one end stays in the hand |
-| `put(id, end)` | Free end into a port. `false` if that isn't possible |
-| `unplug(end)` | Pulls one end. Returns the number of the cable |
-| `taken(end)` | Is something in this port? |
-| `cord(thing, true or false)` | Power cord in or out: `provider`, `hq-gw`, `hq-lan`, `hq-poe`, `server`, `recorder`, `pc-boss`, `pc-you`, `printer`, `screen` |
-| `joinWifi('staff')` | Phone: `'staff'`, `'guest'` or `null` |
-| `light(end)` | Is the link light on? |
-| `address(host)`, `ping(host, to)`, `opens(host, page)` | `169.254.x.x` means: no answer from DHCP |
-| `winbox(host, address)` | Can WinBox reach this device? |
-| `picture(camera)` | `cam-entrance`, `cam-parking`, `cam-server` |
-| `terminal(device, command)` | Lines of the RouterOS terminal. The player may only look until `setUser('full')` |
-| `mayChange(device)` | For WinBox: may the player change something? |
-| `clock(day, hour, minute)` | Set this whenever the clock of the game moves. Logs and leases use it |
-| `save()`, `World.load(text)` | The whole network as text for the save file |
+| `Plug(a, b)` | New cable. Gives its number, or null if a port is taken. Without `b` one end stays in the hand |
+| `Put(cable, end)` | Free end into a port. False if that isn't possible |
+| `Unplug(end)` | Pulls one end. Gives the number of the cable |
+| `Taken(end)` | Is something in this port? |
+| `Cord(thing, true or false)` | Power cord in or out: `provider`, `hq-gw`, `hq-lan`, `hq-poe`, `server`, `recorder`, `pc-boss`, `pc-you`, `printer`, `screen` |
+| `JoinWifi("staff")` | Phone: `"staff"`, `"guest"` or null |
+| `Light(end)` | Is the link light on? |
+| `Address(host)`, `Ping(host, to)`, `Opens(host, page)` | An address `169.254.x.x` means: no answer from DHCP |
+| `WinBox(host, address)` | Can WinBox reach this device? |
+| `Picture(camera)` | `cam-entrance`, `cam-parking`, `cam-server` |
+| `Terminal(device, command)` | Lines of the RouterOS terminal. The player may only look until `SetUser("full")` |
+| `MayChange(device)` | For WinBox: may the player change something? |
+| `Clock(day, hour, minute)` | Set this whenever the clock of the game moves. Logs and leases use it |
+| `Save()`, `Load(text)` | The whole network as text for the save file |
+| `Json(expression)` | Everything else as JSON, for example `Json("Lab.MENU")` |
 
-**What `World` can't do, so Godot does it**
-- **Cable length:** check whether the cable reaches before you call `put`.
+**What the network can't do, so Godot does it**
+- **Cable length:** check whether the cable reaches before you call `Put`.
 - **Waiting times:** the core answers at once.
 - **Mobile data of the phone:** when it is on, pages open even without Wi-Fi.
-- **Text of `ipconfig` and `ping`:** write it like Windows does, with the values from `World`.
+- **Text of `ipconfig` and `ping`:** write it like Windows does, with the values from `Network`.
 - **Items:** what is in the closet, the bag and the hands.
 
 ## 5. The buildings: `clients.js`
@@ -111,18 +118,18 @@ w.opens('pc-you', 'crm');                   // true. Also 'mail'
 - On the plan the devices of the rack stand side by side. Put them into **one rack** at `HQ.rack`, in the order of `units`.
 - **Missing for the 20 clients:** doors, windows, stairs, furniture, wall sockets, the provider's box, and the settings of routers and switches. Without settings, no client network runs.
 
-## 6. The dialogue: `day1.md`
+## 6. The dialogue
 
-- Read the tables with a small script and turn them into data. Don't type the texts again.
-- Placeholders: `{pc}` is `address('pc-you')`, `{phone}` is `address('phone-you')`.
-- Ask `World` whether a scene is done, never the order of clicks. Example, scene 3: `light('pc-you:nic')` is true and the cable is in the LAN switch.
+- All lines of day 1 are in the tables of `design.md`, section 6. Read them with a small script and turn them into a data file of the game. Don't type the texts again. If a text changes, change it in `design.md` and run the script again.
+- Placeholders: `{pc}` is `Address("pc-you")`, `{phone}` is `Address("phone-you")`.
+- Ask `Network` whether a scene is done, never the order of clicks. Example, scene 3: `Light("pc-you:nic")` is true and the cable is in the LAN switch.
 
 ## 7. The screens
 
-- The addon can load pages from the project (`res://`) and pass messages between the page and Godot in both directions.
-- `World` runs inside that page. The page must stay loaded when nobody looks at it.
-- WinBox: reuse `from-lab/winbox.js` and `from-lab/ui.js`. `index.html` and `app.js` show how the lab starts them. Remove the lab's own help strip and texts.
-- If the addon is too slow or doesn't take the keyboard: stop and say so. The other way would be to run the core as a small Node program beside Godot and build the screens in Godot. Don't start that without asking.
+- PC and phone are Godot interfaces made of Control nodes. Show them on the monitor in 3D through a SubViewport, and full screen as soon as the player sits down. It is the same interface both times.
+- Give the PC one theme file for colours, fonts and window frames, so that all programs look like one Windows.
+- **WinBox:** don't draw every window by hand. `Json("Lab.MENU")` gives the menus, `core/schema.js` all fields and columns. Write one window that builds itself from that. `reference/winbox-lab.js` shows titles and details.
+- The CRM and mail are also Godot interfaces that only look like pages in a browser window. Whether they open is decided by `Opens`.
 
 ## 8. The models
 
@@ -139,12 +146,12 @@ w.opens('pc-you', 'crm');                   // true. Also 'mail'
 
 **Stop after every step and show the result. Go on only after it was approved.**
 
-0. **Screen test.** Empty room, table, monitor. A page with a text field and a button, and the keyboard and mouse go to the page and back, with the keys from `design.md`, section 4. Then load `World` in the page, plug in two cables from Godot, and show the light as a green lamp in 3D. Write down what works, what feels slow, and whether text is easy to read.
+0. **Technical test.** A Godot .NET project with one empty room, a table and a monitor. On the monitor a window with a text field and a button, first in 3D, then full screen, with the keys from `design.md`, section 4. Then `Network`: two buttons plug in the two cables of the example above, and `Light` switches a green lamp in 3D. At the end export it as a Windows program and start that. Write down what works, what feels slow, and whether text is easy to read.
 1. **Look test.** Only one corner of HQ: the desk with the PC, the open closet and the rack, with final light and colours and the sound of one plug, as in `design.md`, section 3. Judge the style scene as well: does everything look as if one person made it? If it doesn't look right, the style is changed here and not in 200 finished models.
 2. **HQ from the data:** all rooms, doors, windows, furniture, walking.
 3. **Hands and cables:** closet, inventory, both hands, plugging in and pulling out, lights. Only patch cables for now.
 4. **Dialogue box, notepad and Marko.**
-5. **PC:** desktop, terminal, browser with CRM, simple mail, WinBox to look at.
+5. **PC:** desktop, terminal, CRM, simple mail, WinBox to look at.
 6. **Phone:** Wi-Fi, mobile data, chat.
 7. **Day 1 from start to finish**, with all reactions, then the checklist below.
 8. **Day 2:** the tools for cables, WinBox to change things, password manager, camera software to watch.

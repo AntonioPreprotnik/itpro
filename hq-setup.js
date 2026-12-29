@@ -2,7 +2,7 @@
    Everything runs except what the player does on day 1: his PC is not connected, panel 07 has no cable to the switch, his phone is not on the Wi-Fi.
    Needs core/engine.js, core/schema.js, core/config.js, core/cli.js and clients.js. */
 globalThis.Lab = globalThis.Lab || {};
-// Node loads the files itself. A web page loads them before this one, in this order: core/engine, schema, config, cli, clients.js.
+// In the game, src/Network.cs loads the files in this order: core/engine, schema, config, cli, clients.js, then this one. The Node test loads them itself.
 if (typeof require !== 'undefined') for (const f of ['engine', 'schema', 'config', 'cli']) require('./core/' + f + '.js');
 globalThis.ITpro = (function () {
 const L = globalThis.Lab, hq = typeof require !== 'undefined' ? require('./clients.js').HQ : HQ;
