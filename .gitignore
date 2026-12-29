@@ -13,7 +13,8 @@ export_credentials.cfg
 *.blend1
 *.blend2
 
-# Node, system, editors
+# Python, Node, system, editors
+__pycache__/
 node_modules/
 .DS_Store
 Thumbs.db

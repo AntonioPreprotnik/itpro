@@ -159,4 +159,4 @@ Pictures: [2N help page](https://www.2n.com/en-US/faqs/Web-interface-access-2N-I
   - Row 4: Manual and FAQ (yellow), Camera with the live picture, Hardware, Audio, Display (grey)
   - Row 5: License, Diagnostics, System, Maintenance, My2N (orange)
 - **Address:** under System, with DHCP on or off, address, mask, gateway. **How that page looks is not seen yet.** Look it up in the manual for 2.4x before you build it.
-- **The new page, only from its [manual](https://www.2n.com/en-US/manuals/169840/4_0/):** menus Directory, Calling, Calls, Access, Integration, Customization, System. Address under System, Network Connection, Basic Settings.
+- **The new page, only from manuals** ([3.1](https://www.2n.com/en-US/download-manual/169840-3_1) and [4.0](https://www.2n.com/en-US/manuals/169840/4_0/)): menus Directory, Calling, Calls, Access, Integration, Customization, System. Address under System, Network Connection, Basic Settings.

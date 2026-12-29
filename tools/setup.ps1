@@ -71,11 +71,12 @@ function Need($name, $id, $least, $find) {
   if ($Check) { Say 'NO' $name $why; $script:bad += $name; return }
   if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { Say 'NO' $name "$why. winget is missing: install 'App Installer' from the Microsoft Store"; $script:bad += $name; return }
   Say '...' $name "$why, installing $id"
-  & winget install --id $id --exact --source winget --silent --disable-interactivity --accept-package-agreements --accept-source-agreements | Out-Null
+  $log = & winget install --id $id --exact --source winget --silent --disable-interactivity --accept-package-agreements --accept-source-agreements 2>&1 | Out-String
   Update-Path
   $have = & $find
   if ($have -and $have.Number -ge [version]$least) { Say 'ok' $name "$($have.Text), just installed"; $script:restart = $true; return $have }
   Say 'NO' $name "installing $id did not work"; $script:bad += $name
+  $log -split "`r?`n" | ForEach-Object { $_.Trim() } | Where-Object { $_.Length -gt 5 -and $_ -match '[A-Za-z]{3}' } | Select-Object -Last 4 | ForEach-Object { "      winget: $_" }
 }
 
 function Save-Variable($name, $value) {
@@ -143,6 +144,39 @@ if ($godot -and $blender) {
   if ($have -eq $want) { Say 'ok' 'Connections' '.mcp.json' }
   elseif ($Check) { Say 'NO' 'Connections' '.mcp.json is missing or different'; $script:bad += 'Connections' }
   else { [IO.File]::WriteAllText($file, $want); $script:restart = $true; Say 'ok' 'Connections' '.mcp.json just written' }
+}
+
+# ---------- C# check for Claude Code ----------
+# Shows mistakes right after an edit. The game can be built without it, so a failure here never stops the setup
+function Find-CsharpLs {
+  $list = "$(Get-Output 'dotnet' @('tool', 'list', '--global'))"
+  if ($list -match '(?m)^csharp-ls\s+(\S+)') { return $Matches[1] }
+}
+$plugin = 'csharp-lsp@claude-plugins-official'
+$sdk = Find-Sdk
+if ($sdk -and $sdk.Number -ge [version]'10.0') {
+  Push-Location $root
+  $new = $false
+  if (-not $Check -and -not (Find-CsharpLs)) { & dotnet tool install --global csharp-ls 2>$null | Out-Null; Update-Path; $new = $true }
+  $server = Find-CsharpLs
+  $hasClaude = [bool](Get-Command claude -ErrorAction SilentlyContinue)
+  # The list also names plugins that are installed only for another folder
+  function Test-Plugin {
+    try { $all = "$(Get-Output 'claude' @('plugin', 'list', '--json'))" | ConvertFrom-Json } catch { return $false }
+    $here = "$root" -replace '\\', '/'
+    return [bool]($all | Where-Object { $_.id -eq $plugin -and $_.installPath -and ($_.scope -eq 'user' -or ("$($_.projectPath)" -replace '\\', '/') -eq $here) })
+  }
+  $have = $hasClaude -and (Test-Plugin)
+  if ($hasClaude -and $server -and -not $Check -and -not $have) {
+    & claude plugin marketplace add anthropics/claude-plugins-official 2>$null | Out-Null
+    & claude plugin install $plugin --scope project 2>$null | Out-Null
+    $have = Test-Plugin; $new = $true
+  }
+  if ($server -and $have) { Say 'ok' 'C# check' "csharp-ls $server"; if ($new) { $script:restart = $true } }
+  elseif (-not $server) { Say '-' 'C# check' 'csharp-ls is missing. Not needed, dotnet build finds the same mistakes' }
+  elseif (-not $hasClaude) { Say '-' 'C# check' 'the command claude is missing here, so the plugin was not installed. Not needed, dotnet build finds the same mistakes' }
+  else { Say '-' 'C# check' 'the plugin is missing. Not needed, dotnet build finds the same mistakes' }
+  Pop-Location
 }
 
 # ---------- templates for the Windows export ----------

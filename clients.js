@@ -158,15 +158,17 @@ const HQ = {
     rooms: [["Boss's office", 0, 0, 5, 5], ['Closet', 5, 0, 4, 5], ['Server room', 9, 0, 4, 5], ['Kitchen, WC', 13, 0, 5, 5], ['Office', 0, 5, 13, 7], ['Entrance', 13, 5, 5, 7], ['Car park', 0, 12, 18, 8, 'open']],
     doors: [[15.5, 12, 'h', 'Front door'], [13, 8.5, 'v', 'Office'], [2.5, 5, 'h', 'Boss'], [7, 5, 'h', 'Closet'], [11, 5, 'h', 'Server room'], [15.5, 5, 'h', 'Kitchen']],
     windows: [[0, 2.5, 'v'], [0, 8.5, 'v'], [3.5, 12, 'h'], [9.5, 12, 'h'], [15.5, 0, 'h']],
-    things: [['Your desk', 1.8, 9, 3.4, 1.2], ['His desk', 1, 2.5, 2.4, 1], ['Shelves', 5.1, .9, .7, 3.8], ['Shelves', 8.2, .9, .7, 3.8], ['Car', 3, 14.5, 4.6, 2]],
-    d: [['R', 10, 1.8], ['L', 11.2, 1.8], ['P', 1.6, 3, "Boss's desk", 10, 1], ['T', 7.4, 6.4, 'Office', 10, 3], ['M', 6.5, 11.5, 'Monitoring screen', 10, 4], ['P', 2.6, 9.6, 'Your desk', 10, 7], ['V', 10.6, 3.3, '', 10, 23],
-      ['S', 12.4, 1.8], ['A', 9, 8.4, 'Office', 99, 5], ['J', 4.4, 9.6, 'Your desk, socket 08', 40, 8], ['C', 17.3, 6, 'Entrance', 20, 9], ['C', 11, 12.6, 'Car park', 20, 10], ['C', 12.5, 4.3, 'Server room', 20, 11], ['N', 11.8, 3.3, '', 20, 23]] }],
+    things: [['Your desk', 1.8, 11.2, 3.4, .8], ['His desk', 1, 2.5, 2.4, 1], ['Shelves', 5.1, .9, .7, 3.8], ['Shelves', 8.2, .9, .7, 3.8], ['Car', 3, 14.5, 4.6, 2]],
+    d: [['R', 10, 1.8], ['L', 11.2, 1.8], ['P', 1.6, 3, "Boss's desk", 10, 1], ['T', 9, 5.5, 'Office', 10, 3], ['M', 6.5, 11.5, 'Monitoring screen', 10, 4], ['P', 2.6, 11.6, 'Your desk', 10, 7], ['V', 10.6, 3.3, '', 10, 23],
+      ['S', 12.4, 1.8], ['A', 9, 8.4, 'Office', 99, 5], ['J', 1.4, 12, 'Your desk, socket 08', 40, 8], ['C', 17.3, 6, 'Entrance', 20, 9], ['C', 11, 12.6, 'Car park', 20, 10], ['C', 12.5, 4.3, 'Server room', 20, 11], ['N', 11.8, 3.3, '', 20, 23]] }],
   sys: { 10: '2 PCs, printer, server, monitoring screen, staff Wi-Fi', 20: '3 cameras, recorder', 30: 'Visitors', 40: 'Workbench: socket 08 at your desk, for setting up new devices. No internet', 99: 'Router, LAN switch, PoE switch, access point' },
   care: 'Panel number and port number are always the same: panel 07 goes to port 7. Keep it that way.', hard: 'If HQ is down, you are blind: no CRM, no mail and no tunnel to any client.',
   // The rack from top to bottom. power = socket on the power strip.
   rack: { x: 11.2, y: 1.2, units: [['Patch panel, 24 numbers', 1], ["Provider's box", 1, { power: 6 }], ['Router', 1, { power: 1 }], ['LAN switch, 24 ports', 1, { power: 2 }], ['PoE switch, 24 ports', 1, { power: 3 }], ['Server', 2, { power: 4 }], ['Recorder', 2, { power: 5 }], ['Power strip, 8 sockets', 1], ['UPS', 2]] },
-  // Wall sockets: number on the panel = number on the wall. patched = there is already a cable from the panel to the switch.
-  sockets: { 1: ['Boss', 'LAN', true], 2: ['Boss', '', false], 3: ['Printer', 'LAN', true], 4: ['Monitoring screen', 'LAN', true], 5: ['Access point', 'PoE', true], 6: ['Kitchen', '', false], 7: ['Your desk', 'LAN', false], 8: ['Your desk', 'PoE', true], 9: ['Camera entrance', 'PoE', true], 10: ['Camera car park', 'PoE', true], 11: ['Camera server room', 'PoE', true], 12: ['Entrance', '', false] },
+  // Wall sockets: number on the panel = number on the wall. [name, switch, patched = there is already a cable from the panel to the switch, x and y on the wall]
+  // 1 and 2, 7 and 8 share one plate. 5 is in the ceiling, 9 to 11 are beside their cameras.
+  sockets: { 1: ['Boss', 'LAN', true, 0, 3.8], 2: ['Boss', '', false, 0, 3.8], 3: ['Printer', 'LAN', true, 9.5, 5], 4: ['Monitoring screen', 'LAN', true, 6.5, 12], 5: ['Access point', 'PoE', true, 9, 8.4], 6: ['Kitchen', '', false, 18, 2.5],
+    7: ['Your desk', 'LAN', false, 1.4, 12], 8: ['Your desk', 'PoE', true, 1.4, 12], 9: ['Camera entrance', 'PoE', true, 18, 6], 10: ['Camera car park', 'PoE', true, 11, 12], 11: ['Camera server room', 'PoE', true, 13, 4.3], 12: ['Entrance', '', false, 18, 9] },
   spots: { start: [15.5, 11], boss: [14.5, 9.5], bossSeat: [2.2, 1.8], yourChair: [3.4, 10.8], carDoor: [5, 14.2] }
 };
 

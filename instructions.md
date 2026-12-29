@@ -10,22 +10,25 @@ For Claude Code. This document says **with which tools and in which order** the 
 
 At the start of the first session, and again whenever a tool is missing or fails:
 
-1. Run `powershell -ExecutionPolicy RemoteSigned -File tools/setup.ps1` with the longest time limit you have. It checks every version, installs what is missing or too old, switches on the add-on in Blender and writes `.mcp.json` for both connections.
+1. Run `powershell -ExecutionPolicy RemoteSigned -File tools/setup.ps1` in the background and look at its output now and then: the downloads are almost 1 GB. If it is interrupted, run it again, it goes on where it stopped. When everything is there, it needs less than a minute. It checks every version, installs what is missing or too old, switches on the add-on in Blender, installs the C# check and writes `.mcp.json` for both connections.
 2. Say beforehand: "Windows will ask a few times whether a program may be installed. Click Yes." That, one restart of Claude Code, and allowing the two connections is all the person does. Never hand them a list of downloads or commands.
 3. The last line says what comes next: `READY`, `READY AFTER A RESTART`, or `NOT READY` with the names. If something is not ready, find the reason and repair it yourself. Ask only if you need a password or a decision.
-4. After the restart check both connections once: Godot with `check_project`, Blender with `get_scene_info` (start Blender first).
+4. After the restart check both connections once: Godot with `list_projects`, Blender with `get_scene_info` (start Blender first).
 
 | Tool | For what | At least |
 |---|---|---|
 | **Godot, .NET edition** | The game. Renderer Forward+ | 4.8 |
 | **.NET SDK**, 64 bit | Builds the C# parts. Godot 4.8 does not work with 8 or 9 | 10 |
-| **Jint**, NuGet package | Runs the network simulation inside the program. `dotnet add package Jint` in the folder with the `.csproj` | newest |
+| **Jint**, NuGet package | Runs the network simulation inside the program | 4.19 |
 | **Blender** | The models, exported as `.glb` | 4.2 |
 | **Git with LFS** | One commit for each approved step | 3 |
 | **Node.js** | The quick network test, and the connection to Godot. Not part of the game | 20 |
 | **uv** | The connection to Blender | 0.4 |
+| **csharp-ls** with the plugin `csharp-lsp` | Shows you C# mistakes right after an edit. Only in the terminal, and only an extra: without it `dotnet build` finds the same | newest |
 
 The script leaves two variables with the full paths: `GODOT_PATH` and `BLENDER_PATH`.
+
+**Switched off in this project,** in `.claude/settings.json`: the plugins and connectors from the person's claude.ai account. They cost tokens in every conversation, and one of them demands its own way of working. Leave them off, and don't install skill packs. One exception: if the game stays slow after `profile_project`, suggest switching on `godot-optimization@synced` for that conversation.
 
 ### Which tool when
 
@@ -35,6 +38,7 @@ Take the first line that fits. The cheap check always comes before the expensive
 |---|---|---|
 | know whether the network does the right thing | `node test/day1.test.js` | the running game |
 | know whether the C# is right | `dotnet build --nologo -v q` | `validate` of the Godot connection, it can't check C# |
+| know the exact C# name of something in Godot | search in `GodotSharp/Api/Debug/GodotSharp.xml`, in the folder of `GODOT_PATH`, see below | your memory, the web |
 | write scripts, scenes, themes, data | edit the files directly, `.tscn` and `.tres` are text | the scene tools of the connection. Only for what is hard to write as text |
 | know whether a button works or which text is shown | Godot connection: `simulate_input`, `get_ui_elements` with a filter | a screenshot |
 | see how it looks | Godot connection: `take_screenshot` | describing it from the code |
@@ -45,15 +49,21 @@ Take the first line that fits. The cheap check always comes before the expensive
 | look at a model from all sides, or show it to the person | Blender connection: `look` | |
 | know how a real device looks | `reference/screens.md`, then `reference/real/`, then the web | your memory |
 
+**Exact names in Godot**
+- `GodotSharp.xml` has every C# name of the installed version with its explanation. Search only for the lines that define something: `member name=".:Godot\.Viewport\.PushInput`. Without `member name=` you get a hundred long lines. For the explanation read the 10 lines after the hit.
+- `M:` is a function, `P:` a property, `E:` a signal, `T:` a class, `F:` a fixed value.
+
 **Godot connection**
 - Order: `dotnet build`, then `run_project` with `background`, then test, then `stop_project`. It doesn't build C# for you, so without the build you test the old version.
 - **Read the log after every run,** and search it for `ERROR`. Godot can end without an error code although a script is broken.
 - Keep the Godot editor closed while you change scenes, otherwise both write to the same file.
+- **Test the PC and phone while they fill the window,** and keep their SubViewport as large as the window then. On the monitor in the 3D room the connection can read the text, but it clicks beside the buttons.
 - It asks the person once per session whether it may start the project. Leave that question switched on.
 - Its tools for scenes don't work while the game runs.
 
 **Blender**
-- Every model is a script in the repository, so it can be made again at any time: `"$BLENDER_PATH" --background --factory-startup --python models/desk.py`. It writes the `.glb` and one small picture. Boxes, colours and export come from one shared file, `models/kit.py`.
+- Every model is a script in the repository, so it can be made again at any time: `"$BLENDER_PATH" --background --factory-startup --python-exit-code 1 --python models/desk.py`. It writes `assets/models/desk.glb` and a small picture, `.mcp/models/desk.png`.
+- Boxes, colours, ports, markers and export come from the shared file `models/kit.py`. It was tested with Blender 5.3.1 and Godot 4.8. Its first lines say how to use it.
 - The connection only works while Blender is open. Start it yourself, and close it when the models are done.
 - The tools that load or generate finished models are blocked in `.claude/settings.json`. They break the style, and some cost money. Leave them blocked.
 
@@ -61,7 +71,7 @@ Take the first line that fits. The cheap check always comes before the expensive
 
 Everything you read stays in the conversation and is paid for again with every further message.
 
-1. **Never read these as a whole**, search in them and read only the lines you need: `core/` (about 67,000 tokens), `reference/winbox/winbox-lab.js` (30,000), `design.md` (13,000), `clients.js` (11,000), `reference/screens.md` (5,500). For `design.md` use the table in section 2.
+1. **Never read these as a whole**, search in them and read only the lines you need: `GodotSharp.xml` (millions), `core/` (about 67,000 tokens), `reference/winbox/winbox-lab.js` (30,000), `design.md` (13,000), `clients.js` (11,000), `reference/screens.md` (5,500). For `design.md` use the table in section 2.
 2. **Pictures:** first test with text, then one picture at the end. The small preview is enough, `full` only when you have to judge small type. After a change one new picture, not one from every side.
 3. **Output:** show only what matters: `node test/day1.test.js | tail -1`, and the lines with `FAIL` when it isn't `all good`. Builds quiet. Long logs with a filter.
 4. **Change files, don't write them again.** No file contents in your answers.
@@ -85,7 +95,8 @@ Everything you read stays in the conversation and is paid for again with every f
 | `progress.md` | Where we are, what was decided and by whom, known faults | Yes, at the end of every step |
 | `tools/setup.ps1` | Checks and installs all tools, see section 1 | Yes, when something about the setup is wrong |
 | `models/list.md` | Every model with size, grid, zero point and limit | Yes, but show new lines first |
-| `models/` | One script for each model, and `kit.py` with what they share. Made in step 1 | Yes |
+| `models/kit.py` | What all model scripts share, see section 1 | Extend it. Keep its checks |
+| `models/<name>.py` | One script for each model. Made from step 1 on | Yes |
 | `tools/check_models.gd` | Measures the finished models against the list | Only for a real fault |
 | `reference/look.md` | Pictures from Minecraft and what we learn from them | Add better ones |
 | `reference/winbox/` | The look of WinBox 4.5: five pictures and `look.json`, which says what was measured on the real program, what was seen in pictures of it, and what is only assumed. The menu icons in the pictures are placeholders. `winbox-lab.js` has titles and details; where it differs from `look.json`, `look.json` counts. Only to look at, nothing in it is run | Correct what is assumed when there is a real picture |
@@ -113,19 +124,31 @@ Everything you read stays in the conversation and is paid for again with every f
 3. **Small steps.** After each one check it, with the tool from section 1 that fits, before you go on.
 4. **Test after every change:** `node test/day1.test.js`. The last line must be `all good`.
 5. **Say what doesn't work.** Don't hide a problem behind a pretty picture.
-6. **Judge the look only through the eyes of the player,** 1.7 metres high, never from above or in the editor. Five fixed views, always the same: sitting at the desk; the office from the entrance; in front of the open closet; close to the rack; a cable in the hand in front of the wall socket. One key in the test version jumps from one to the next.
+6. **Judge the look only through the eyes of the player,** 1.7 metres high, never from above or in the editor. Five fixed views, always the same: sitting at the desk; the office from the entrance; in the closet in front of the shelves; close to the rack; a cable in the hand in front of the wall socket. One key in the test version jumps from one to the next.
 7. **Commit only after a step was approved.** The repository is public: nothing real goes into it, no screenshots of real systems either.
 
 ## 4. The network: `src/Network.cs`
 
 The simulation is written in JavaScript (`core/`, `clients.js`, `hq-setup.js`). Jint runs these files inside the program.
 
-**Tested on 29 December 2026:** in a C# project of Godot 4.8 with .NET 10 on Linux, Jint built from its source. The network was built in 2.2 seconds and answered `Light` correctly; all other functions were tested in a C# program without Godot. **Not tested:** Windows, the finished NuGet package, the exported program. Step 0 tests that.
+**Tested on 29 December 2026:** every function below, in a C# project of Godot 4.8 with .NET 10 on Linux, Jint 4.19.0 built from its source. **Not tested:** Windows, Jint from NuGet, the exported program. Step 0 tests that.
+
+`project.godot` and `ITpro.csproj` belong into the main folder of the repository, beside `core/`. This project file worked:
+
+```xml
+<Project Sdk="Godot.NET.Sdk/4.8.0">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><EnableDynamicLoading>true</EnableDynamicLoading><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup><PackageReference Include="Jint" Version="4.19.0" /></ItemGroup>
+</Project>
+```
+
+Also in `project.godot`: `[dotnet]` with `project/assembly_name="ITpro"`.
 
 - In Godot: `new Network(path => FileAccess.GetFileAsString("res://" + path))`.
-- Building a new network takes about 2 seconds, loading a saved one 0.2. Build it in the background while the title screen is visible. Plugging in a cable takes about 20 milliseconds.
-- After that, call it from one thread only.
-- **For the Windows export:** add `*.js` to the filter for non-resource files, otherwise the simulation is missing in the finished program.
+- Building a new network takes about 2 seconds, loading a saved one 0.2. Build it in the background while the title screen is visible. Plugging in a cable takes about 50 milliseconds, so three pictures are lost: do it in the background, there are two seconds until the light anyway.
+- Always call it from one and the same thread.
+- **Decimal point:** Windows in Croatia writes 1,5, and then C# reads the text `1.5` as 15. So the first line of the program is `CultureInfo.CurrentCulture = CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;`. Tested with Croatian settings, also in the background. Where Windows on the PC in the game would show a comma, write it on purpose.
+- **For the Windows export:** `include_filter="*.js"` in `export_presets.cfg`, otherwise the simulation is missing in the finished program (tested both ways). Export into `builds/`, with an empty file `.gdignore` in it.
 
 An end of a cable is written `thing:port`:
 
@@ -182,7 +205,7 @@ net.Opens("pc-you", "crm");                  // true. Also "mail"
 - Room: `[name, x, y, width, depth, 'open']`. `'open'` = no roof.
 - Device: `[type, x, y, name, network, port]`. The types are explained at the top of the file.
 - A client also has `no`, `from` (who recommends him), `contact`, `minutes` (drive), `line`, `sys` (networks), `care` (rule on site), `hard`.
-- `HQ` also has `doors`, `windows`, `things` (furniture), `rack` (from top to bottom, with power sockets), `sockets` (wall sockets) and `spots` (where people and the car stand).
+- The floor of `HQ` also has `doors`, `windows` and `things` (furniture). `HQ` itself has `rack` (from top to bottom, with power sockets), `sockets` (wall sockets with their place) and `spots` (where people and the car stand).
 - `build(client)` gives every device with address, switch, port and cable length. `VIDEO` says which cameras are live, stored, LAN or WAN.
 - Build walls from the rooms by script. Two rooms that touch share one wall.
 - On the plan the devices of the rack stand side by side. Put them into **one rack** at `HQ.rack`, in the order of `units`.
@@ -208,8 +231,9 @@ net.Opens("pc-you", "crm");                  // true. Also "mail"
 
 - **Before every model:** read "One style for everything" in `design.md`, section 3, and write its line in `models/list.md`.
 - **After every model:** `tools/check_models.gd`. The last line must be `models good`.
-- **The style scene:** one Godot scene in which every finished model stands beside the others, under the same light: desk, chair, rack, switch, cable, plug, crimper, phone, car, Marko. After each new model, put it in there and take a screenshot of all of them together. If one stands out, change that one before you go on.
-- One material with the shared palette for all models. A model never brings its own material or texture.
+- **The style scene:** one Godot scene in which every finished model stands beside the others, under the same light, and one cable. In the look test these are the models of `models/list.md`, later also crimper, phone and car. Put every new model in there, and after a few of them take one screenshot of all together. If one stands out, change that one before you go on.
+- One shared material for all models: the colours of `kit.py` are in the corners of the model, the material in Godot only shows them. A model never brings its own material or texture. Lights, screens and glass are added in Godot at the markers.
+- Two boxes never show a face in the same place, it flickers. `kit.py` stops with a message. Ports are real holes: `plate`.
 - Every model is a script, see section 1. Only boxes on the grid, flat shading, no bevel, no subdivision, no smooth shading.
 - Never load finished models from the internet or a library. They always look different.
 - Build a thing once and use it again: one desk, one chair, one door, one rack, in different colours.
@@ -220,8 +244,8 @@ net.Opens("pc-you", "crm");                  // true. Also "mail"
 
 **Stop after every step and show the result. Go on only after it was approved.**
 
-0. **Setup and technical test.** First the setup from section 1. Then a Godot .NET project with one empty room, a table and a monitor. On the monitor a window with a text field and a button, first in 3D, then full screen, with the keys from `design.md`, section 4. Then `Network`: two buttons plug in the two cables of the example above, and `Light` switches a green lamp in 3D. At the end run `tools/setup.ps1 -Templates`, export it as a Windows program and start that. Write down what works, what feels slow, and whether text is easy to read.
-1. **Look test.** Only one corner of HQ: the desk with the PC, the open closet and the rack, with final light and colours and the sound of one plug, as in `design.md`, section 3, and `reference/look.md`. Everything for it is in `models/list.md`. **Show it twice, from the same five views: with flat colours, and with coarse pixels** (our own, 16 on a metre, drawn by script). The person chooses, then write the decision into `design.md` and `progress.md`. Judge the style scene as well: does everything look as if one person made it? If it doesn't look right, the style is changed here and not in 200 finished models.
+0. **Setup and technical test.** First the setup from section 1. Then a Godot .NET project with one empty room, a table and a monitor, all from plain boxes in Godot, without Blender. On the monitor a window with a text field and a button, first in 3D, then full screen, with the keys from `design.md`, section 4. Then `Network`: two buttons plug in the two cables of the example above, and `Light` switches a green lamp in 3D. At the end run `tools/setup.ps1 -Templates`, export it as a Windows program and start that. Write into `progress.md` what works, what feels slow, and whether text is easy to read.
+1. **Look test.** Only one corner of HQ: the desk with the PC and the wall socket, one shelf from the closet, and the rack with panel, switches and router, all in one room for this test, with final light and colours and the sound of one plug, as in `design.md`, section 3, and `reference/look.md`. Everything for it is in `models/list.md`. The cable in the hand is only a fixed picture of it, hands come in step 3. **Show it twice, from the same five views: with flat colours, and with coarse pixels.** Both use the same models: the pixels come from the shared material, a slightly lighter or darker tone for each step of the grid the thing is built on. The person chooses, then write the decision into `design.md` and `progress.md`. Judge the style scene as well: does everything look as if one person made it? If it doesn't look right, the style is changed here and not in 200 finished models.
 2. **HQ from the data:** all rooms, doors, windows, furniture, walking.
 3. **Hands and cables:** closet, inventory, both hands, plugging in and pulling out, lights. Only patch cables for now.
 4. **Dialogue box, notepad and Marko.**

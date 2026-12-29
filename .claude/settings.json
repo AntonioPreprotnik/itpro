@@ -11,5 +11,16 @@
       "mcp__blender__import_asset",
       "mcp__blender__record_trajectory_feedback"
     ]
+  },
+  "disableClaudeAiConnectors": true,
+  "enabledPlugins": {
+    "csharp-lsp@claude-plugins-official": true,
+    "design@synced": false,
+    "engineering@synced": false,
+    "game-ui-design@synced": false,
+    "godot-optimization@synced": false,
+    "pagespool-3d-terrain-design-for-games@synced": false,
+    "pagespool-godot-game-design@synced": false,
+    "superpowers@synced": false
   }
 }

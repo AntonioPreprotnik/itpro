@@ -74,8 +74,8 @@ A cable, a switch, a desk, a car and Marko must look as if the same person made 
 **When in doubt, simpler.** If one thing looks better made than its neighbour, it is made simpler, not the neighbour finer.
 
 - Our own look. No blocks, figures, fonts or sounds copied from Minecraft or any other game.
-- Walls, doors and furniture are placed on a grid of 0.5 metres.
-- **Heights:** walls 2.8 metres, doors 2.1, desks 0.75, wall sockets 0.3, cameras 2.5. Access points hang on the ceiling. One rack unit is 4.45 cm, rounded to the small grid.
+- Walls and doors are placed on a grid of 0.5 metres, furniture on the big grid.
+- **Heights:** walls 2.8 metres, doors 2.1, desks 0.75, wall sockets 0.3, cameras 2.5. Access points hang on the ceiling. One rack unit is 4.45 cm. All of these are rounded to the nearest step of their grid.
 - Light does most of the work: soft shadows, daylight through windows, darker cellars and server rooms, glowing port lights.
 
 ### Colours
@@ -260,12 +260,12 @@ Looks and works like EspoCRM, so that new employees recognise it.
 ### Closet
 All cables, components and connectors a technician needs.
 
-- **Cables: patch cables, indoor cable reel, outdoor cable reel, fibre, USB console cable, HDMI, power cords
-- Connectors: RJ45 plugs, wall sockets, couplers, SFP modules, camera power plugs, waterproof joints
-- Tools: crimper, cable stripper, punch-down tool, cable tester, screwdrivers, ladder, label printer, tone tracer, PoE tester, multimeter, drill, fish tape, laser meter, torch
-- Spare devices: PoE switch, camera, router, access point, recorder, disk, PoE injector, power supplies, UPS battery, fibre converter, LTE router
-- PC parts: SSD, RAM, power supply, keyboard, mouse, monitor, Windows USB stick, external disk, USB network adapter
-- Mounting and safety: junction boxes**, brackets, screws, cable ties, trunking, cage nuts, sealant, gloves, goggles, helmet, vest, antistatic strap
+- **Cables:** patch cables, indoor cable reel, outdoor cable reel, fibre, USB console cable, HDMI, power cords
+- **Connectors:** RJ45 plugs, wall sockets, couplers, SFP modules, camera power plugs, waterproof joints
+- **Tools:** crimper, cable stripper, punch-down tool, cable tester, screwdrivers, ladder, label printer, tone tracer, PoE tester, multimeter, drill, fish tape, laser meter, torch
+- **Spare devices:** PoE switch, camera, router, access point, recorder, disk, PoE injector, power supplies, UPS battery, fibre converter, LTE router
+- **PC parts:** SSD, RAM, power supply, keyboard, mouse, monitor, Windows USB stick, external disk, USB network adapter
+- **Mounting and safety:** junction boxes, brackets, screws, cable ties, trunking, cage nuts, sealant, gloves, goggles, helmet, vest, antistatic strap
 
 **Bag and car boot are infinite.** What limits the player is stock in the closet, time, and using the wrong part. Used parts are gone until new ones are ordered. The bag is sorted like the closet. (stock: proposal)
 
@@ -288,7 +288,7 @@ Decided: **one switch for the local network, one PoE switch, and one set of powe
 | **Power strip**, 8 sockets | Provider's box, router, both switches, server and recorder. Two are free |
 | UPS | Feeds the power strip when the power fails |
 
-- **The desk has two wall sockets:** 07 goes to the LAN switch and is for the PC. 08 goes to the PoE switch and is for setting up cameras and access points.
+- **Your desk stands against the wall under the window. Beside it are two wall sockets:** 07 goes to the LAN switch and is for the PC. 08 goes to the PoE switch and is for setting up cameras and access points.
 - **The difference is learned by trying:** a camera in the LAN switch stays dark, because it gets no power. In the PoE switch it starts. A PC works in both.
 - **Power is a real connection too.** Every device has a power cord that must be in a socket. Pull the wrong one and something goes off.
 

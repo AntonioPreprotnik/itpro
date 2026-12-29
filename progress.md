@@ -18,9 +18,12 @@ Read at the beginning of every conversation, updated at the end of every step. S
 | 29 Dec 2026 | No sets of ready-made agents. The PC screens are not left until late | Person |
 | 29 Dec 2026 | C#, with the network simulation running through Jint | Claude |
 | 29 Dec 2026 | Models are scripts, measured against `models/list.md` | Claude |
+| 29 Dec 2026 | Plugin `csharp-lsp` added. Plugins and connectors of the claude.ai account off in this project, no skill packs | Claude |
 
 ## Known faults
-None yet.
+- `tools/setup.ps1` has only run with stand-ins for the Windows programs, never on a real Windows PC.
+- The connection to Godot has never been used with this project.
+- The C# check (`csharp-ls`) has never run with this project.
 
 ## Tried, didn't work
 Nothing yet.
