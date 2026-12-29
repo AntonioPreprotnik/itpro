@@ -22,9 +22,9 @@ One section for each program or device page in the game. WinBox has its own fold
 | AnyDesk | Windows program | known from version 7. The current one is 9.8 |
 | Windows, Android | system | take screenshots of the real ones |
 | KeePassXC | Windows program | known, colours exact. Pictures from 2.7, the current one is 2.8 |
-| HP LaserJet Pro MFP 4102 | web page | menus known, **look not seen yet** |
-| APC Network Management Card 3, UPS | web page | menus known, **look not seen yet** |
-| 2N IP Verso 2.0, intercom | web page | menus known, **look not seen yet** |
+| HP LaserJet Pro MFP 4102 | web page | known from HP's current help page, shown there on another HP printer with the same tabs |
+| APC Network Management Card 3, UPS | web page | known, picture from August 2025 (firmware 2.5.5). The current one is 3.6 |
+| 2N IP Verso 2.0, intercom | web page | known, maker's help page from January 2025 (firmware 2.4x). **No picture yet of the new page that came with 3.0** |
 | Ramp software, ordering website | our own | no real one to copy |
 
 ## Tiandy camera, web page
@@ -116,23 +116,47 @@ Pictures: [docs/images](https://github.com/keepassxreboot/keepassxc/tree/develop
 
 ## Printer, HP LaserJet Pro MFP 4102, web page
 
-HP calls it Embedded Web Server. Text: [user guide, chapter 8](https://www.manualowl.com/m/Hewlett-Packard/LaserJet-Pro-MFP-4101-4104dw/Manual/668715?page=91).
+HP calls it Embedded Web Server. Pictures: [HP help page](https://support.hp.com/us-en/document/ish_2029438-1929621-16), the home page at the top, the address page under "How do I manually assign an IP address to my printer?". Text: [guide for the 4101 and 4102](https://kaas.hpcloud.hp.com/pdf-public/pdf_3956430_en-US-1.pdf).
 
-- Opened with the address of the printer, which its own display shows. Tabs on top, the entries of the tab on the left.
-- **Tools:** Product Information, Reports, Utilities, Backup and Restore, Printer Restart. **Settings:** Printer Updates, Power Management, Preferences, Supplies, Control Panel Customization, Security, Email Alerts, Restore Defaults, Firewall. **Networking:** with IPv4 Configuration. More tabs on page 90 of the guide.
+**Colours:** head white, row of tabs `#535959`, open tab `#0994cd`, ground `#f7f6fb`, cards `#fcfcfc` fading to `#eeeeee` at the bottom, title rows on a page `#f4f6f3`, chosen round button `#099cff`, warning triangle `#fec049`, check marks green.
+
+- Opened with the address of the printer, which its own display shows. Changes ask for a PIN. It is on a sticker inside the front door.
+- **Head on every page:** logo, name of the printer in bold, "Embedded Web Server" in grey below it, search field on the right. Below it the row of tabs with white bold text: Home, Scan, Web Services, Network, Tools, Settings.
+- **Home:** cards in rows of four, each with a bold title and a thin line below it: Scan to Email, Energy Save Mode, Web Services, Printer Update, Estimated Cartridge Levels, Network Summary (check mark "Connected", IP Address), Printer Information (check mark "Ready"), Print Quality Toolbox. The 4102 is black and white, so only one black cartridge.
+- **Every other tab:** its entries on the left, the page on the right. *Tools:* Product Information, Reports, Utilities, Backup and Restore, Printer Restart. *Settings:* Printer Updates, Power Management, Preferences, Supplies, Control Panel Customization, Security, Email Alerts, Restore Defaults, Firewall.
+- **Address:** Network, then Wired or Wireless, then IPv4 Configuration. Title "IPv4 Configuration", grey row "IP Address Configuration", the warning "Changing the IP address can disrupt the current network connection. Also the connection to the embedded web server might be disrupted." Round buttons one below the other: DHCP, BOOTP, Auto IP, Manual IP. Below Manual IP: Manual IP Address, Manual Subnet Mask, Manual Default Gateway, each with four small fields and dots between them. Buttons: Suggest a Manual IP Address, Apply.
+- **Not seen:** the row of entries on the left and the page for the PIN.
 
 ## UPS, APC Network Management Card 3, web page
 
-Text: [user guide](https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/86d39569c3ef4aada1d3656d93ec32bc/apc-network-management-card-3-manual).
+Pictures: [after the first login, August 2025](https://www.hitachi.co.jp/products/it/server/peripherals/support/files/202508_ups_00.pdf), page 2, and [home page, menu About, page with the versions](https://www.se.com/jp/ja/faqs/FAQ000254580/), numbers 10 to 12. Text: [user guide, September 2025](https://cdn11.bigcommerce.com/s-hltjsp5jm3/content/pdfs/AP9640_Manual.pdf), [fixed address](https://www.se.com/us/en/faqs/FAQ000256000/).
 
-- Gets its address by DHCP. First login `apc` / `apc`, then a new password must be set.
-- **Home:** alarms, the latest events, More Events. The state (No Alarms, Warning, Critical) is at the upper right of every page.
-- **Menus:** Status (UPS, Outlet Groups, Battery System, Universal I/O, Network), Control (UPS, Outlet Groups, Security, Network), Configuration, Tests, Logs, About.
+**Colours:** menu row from `#009d40` on top to `#01a542` at the bottom, open entry `#00682b`, entry under the mouse `#f6f6f6`, ground and panels white with thin light grey borders and slightly round corners, notes on top `#d9edf6` with blue text, links green, sign for "No Alarms" `#5e9b10`. Sans-serif type like Arial, black.
+
+- Gets its address by DHCP. Only `https://` opens, `http://` is off, so the browser warns about the certificate first. First login `apc` / `apc`, then a new password with at least 8 characters must be set. After that comes "Configuration Summary".
+- **Head on every page:** logo, "UPS Network Management Card 3", below it in grey "Smart-UPS Application". On the right a round green sign with a check mark and "No Alarms" in large type. Below that in small type: user, English, Log Off, Help, a pin.
+- **Menu row, green with white text:** Home, Status, Control, Configuration, Tests, Logs, About. All except Home have a small arrow and open a white list below. About has UPS, Network, Support.
+- **Home:** panel with Model and Location, below it "No Alarms Present" and "UPS is online". Panel "Recent Device Events" with Date, Time, Event and the button "More Events". At the bottom three links on the left, Site Map and Updated on the right.
+- **Configuration Summary:** the line "First web login detected. Please note the active settings below. Use the links to make changes." Then rows with name, Enabled or Disabled, and a green link: IPv4, IPv6, Ping Response, HTTP (Disabled), HTTPS and more.
+- **Other menus:** Status has UPS, Outlet Groups, Battery System, Universal I/O, Network. Control has UPS, Outlet Groups, Security, Network.
+- **Address:** Configuration, Network, TCP/IP, IPv4 Settings, then Manual: System IP, Subnet Mask, Default Gateway. This page is only known from the text.
 
 ## Intercom, 2N IP Verso 2.0, web page
 
-Text: [configuration manual](https://www.2n.com/en-US/download-manual/169840-3_1).
+There are two of them. Since 3.0 (December 2025) new firmware has a new page, for which there is no picture yet. **The game uses the older one**, because it is known from pictures and is still on devices that were not updated. If you find a real picture of the new one, change this.
 
-- Gets its address by DHCP. First login `Admin` / `2n`, then a new password must be set before anything else can be changed.
-- **Menus:** Directory, Calling, Calls, Access, Integration, Customization, System.
-- **Address:** System > Network Connection > Basic Settings: DHCP on or off, address, mask, gateway, DNS. Changing to a fixed address restarts it.
+Pictures: [2N help page](https://www.2n.com/en-US/faqs/Web-interface-access-2N-IP-intercoms-kA0Sd000000JF4zKAG): search program, warning of the browser, login, home page.
+
+**Colours:** green `#339933`, blue `#2e8ccc`, dark blue `#414489`, violet `#7a4d9e`, grey `#555555`, orange `#df5900`, yellow `#ffc410`, black `#1a1a1a`. Login: ground `#696969`, white box, black button. Thin, light type like Segoe UI Light, white on the tiles.
+
+- **Finding it:** "2N Network Scanner", a small Windows program. Menu File, Help, field Filter, list with IP Address, Serial Number, Display Name, Version. A double click opens the page.
+- **Before the login** the browser warns: "Your connection is not private", Advanced, then proceed.
+- **Login:** grey page, white box in the middle with "2N IP Verso 2.0" in large thin type, on the right the serial number and "2N IP Intercom". Username, Password, black button "Log In". First login `admin` / `2n`, then a new password must be set.
+- **Home page:** small row on top with the name, CZ | EN | DE | FR | IT | ES | NL | JA, Log Out, two small signs. Large title. Then flat tiles, no shadows, no round corners. Small ones are square, "Directory" and the others in its column twice as wide, "State" twice as wide and twice as high:
+  - Row 1: State (green: serial number, firmware, uptime, SIP 1, SIP 2), Directory, Time Profiles, Holidays (blue)
+  - Row 2: State goes on, Calling, SIP 1, Local Calls (dark blue)
+  - Row 3: logo (black), Access Control, Services, Automation, Streaming (violet)
+  - Row 4: Manual and FAQ (yellow), Camera with the live picture, Hardware, Audio, Display (grey)
+  - Row 5: License, Diagnostics, System, Maintenance, My2N (orange)
+- **Address:** under System, with DHCP on or off, address, mask, gateway. **How that page looks is not seen yet.** Look it up in the manual for 2.4x before you build it.
+- **The new page, only from its [manual](https://www.2n.com/en-US/manuals/169840/4_0/):** menus Directory, Calling, Calls, Access, Integration, Customization, System. Address under System, Network Connection, Basic Settings.

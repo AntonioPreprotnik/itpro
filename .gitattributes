@@ -6,4 +6,4 @@
 *.ogg filter=lfs diff=lfs merge=lfs -text
 
 # Small pictures that everybody needs at once
-reference/** -filter -diff -merge
+reference/**/*.png -filter -diff -merge
