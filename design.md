@@ -1,6 +1,6 @@
 # ITpro: game design
 
-**ITpro** is the game, **smallbigIT** is the company you work for. State: 29 December 2026. No code exists yet.
+**ITpro** is the game, **smallbigIT** is the company you work for. This document describes the world: what it looks like, what is in it, and how it behaves. With which tools it is built is in `instructions.md`.
 
 Points marked **(proposal)** come from Claude and are not confirmed. Everything else was decided by Antonio or accepted by him.
 
@@ -12,9 +12,8 @@ You are the new IT technician at smallbigIT, a small company that looks after ne
 - **Goal:** start with 4 clients and win all 20 before the last day.
 - **The player is the only employee.** At smallbigIT there is Marko the White, the boss, and you, nobody else. No colleagues, one desk.
 - **Core choice in every job:** fix it remotely, or drive there?
-- **Tools:** Godot for the game, Blender for the models, both through Claude Code.
 
-### Rules for everything we build
+### Rules of this world
 1. **Realism first.** If a button, menu or tool doesn't exist in real life, it doesn't exist in the game. A wrong habit learned here is worse than a missing feature.
 2. **Everything explained once**, in plain words, when the player first touches it.
 3. **You only walk or drive when there is something to see, touch or decide.** (proposal)
@@ -61,7 +60,8 @@ A short timeline shows where the first clue was, what the player tried, and what
 - **Rooms, furniture, cars and people are blocky:** simple boxes with slightly rounded edges, flat colours, no noisy textures.
 - **Devices are true to size and layout.** The number and order of ports, the lights, the plugs and the labels are like in real life, because that is what people learn from.
 - Our own look. No blocks, figures, fonts or sounds copied from Minecraft or any other game.
-- Walls, doors and furniture sit on a grid of 0.5 metres. Devices are modelled in real centimetres.
+- Walls, doors and furniture sit on a grid of 0.5 metres. Devices have their real size in centimetres.
+- **Heights:** walls 2.8 metres, doors 2.1, desks 0.75, wall sockets 0.3, cameras 2.5. Access points hang on the ceiling. One rack unit is 4.45 cm.
 - Light does most of the work: soft shadows, daylight through windows, darker cellars and server rooms, glowing port lights.
 
 ### Colours
@@ -86,7 +86,7 @@ A short timeline shows where the first clue was, what the player tried, and what
 
 ### What it should feel like
 - **Every action answers.** A plug clicks, a light comes on, a screen fills with life. This is the reward, not points or coins.
-- **In real order:** click first, then a moment of nothing, then the light, then the address. The player learns to wait and look.
+- **In real order:** click first, then two seconds of nothing, then the light, then the address. A router or switch needs one to two minutes of game time to start. The player learns to wait and look.
 - **Calm, not frantic.** The pressure comes from a ringing phone and a client standing behind you, not from a red countdown.
 - **Dry humour** in what people say, never in how the technology works.
 - When something fails, it fails as in real life: silently. No "wrong!" on the screen.
@@ -136,14 +136,6 @@ Proposals:
 - Everyone is recognisable by one thing: **Marko the White**, the boss, by his white hair and white coffee cup, the CNC boss by his ear protectors, the lawyer by her stack of files.
 - Short sentences. Clients are laymen and describe what they see.
 - Robert Vidas, manager of the mall, is the difficult one: always on the phone, everything is urgent, and he forgets to say what he changed himself.
-
-### Limits for the models
-- It must run on a normal office PC without a gaming graphics card. Goal: 60 pictures per second at 1080p.
-- One shared colour palette for all models instead of a texture for each.
-- Reuse: one desk, one chair, one door, one rack, in different colours.
-
-### Look test before anything else
-Build **one corner only**: the desk with the PC, the open closet and the rack, with final light, colours and sound of one plug. Judge it from a screenshot and by playing for two minutes. Only when that corner looks and feels right are more models made. If it doesn't, change the style here, not in 200 finished models.
 
 ## 4. Hands, items and interaction
 
@@ -203,8 +195,6 @@ If nobody holds the camera when the last screw comes out, it falls. On concrete 
 - **Connections:** which end is in which port of which device
 - For cables: length and the order of the wires at both ends. For devices: their settings. A camera that was set up at HQ still has its address when it is mounted.
 
-The network core only gets the connections and states. It then decides what works.
-
 ### PC and laptop
 - `E` at the PC: you sit down, and **your real keyboard and mouse become those of the PC in the game.** You type in the terminal, drag windows in WinBox and click links in the CRM, as on a real computer.
 - That means `W`, `E`, `I`, `P` and `N` are normal letters there. **Hold `Esc` for one second to stand up**; a short `Esc` belongs to the PC, because WinBox uses it to close windows. A small button at the edge of the screen does the same. (proposal)
@@ -223,22 +213,22 @@ The network core only gets the connections and states. It then decides what work
 
 ## 5. HQ
 
-The plan is `HQ` in `clients.js`: 18 by 12 metres with your desk, the boss's office, closet, server room, kitchen, entrance, and the car park in front. It already has doors, windows, furniture, the order in the rack and all wall sockets.
+18 by 12 metres, with your desk, the boss's office, closet, server room, kitchen, entrance, and the car park in front.
 
 ### Desk: Windows PC
-| Program | What it does | First version |
-|---|---|---|
-| Terminal | `ipconfig`, `ping`, `tracert` and so on | yes |
-| WinBox | Manage all MikroTik devices, as in the lab | yes |
-| CRM website | Clients, cases, network details | yes |
-| Online mail | Read and reply | simple |
-| Camera software | One program for all clients: watch live, later also search recordings and add cameras to a recorder | watch only |
-| Password manager (proposal) | Passwords, kept out of the CRM | simple |
-| Ordering website | Order parts, with specifications and delivery time | later |
-| Ramp software | Our own program for all ramps | later |
-| Remote connection | Work on a client's PC | later |
+| Program | What it does |
+|---|---|
+| Terminal | `ipconfig`, `ping`, `tracert` and so on |
+| WinBox | Manage all MikroTik devices, as in the lab |
+| CRM website | Clients, cases, network details |
+| Online mail | Read and reply |
+| Camera software | One program for all clients: watch live, search recordings, add cameras to a recorder |
+| Password manager (proposal) | Passwords, kept out of the CRM |
+| Ordering website | Order parts, with specifications and delivery time |
+| Ramp software | Our own program for all ramps |
+| Remote connection | Work on a client's PC |
 
-**The PC looks and behaves like a real Windows PC:** desktop, taskbar, windows, Start menu, the same places and names for settings. Only the tools needed for the jobs can be opened, for example network settings, printers, Device Manager and Task Manager. A tool is added when a job needs it. The Windows logo and Microsoft's own icons are replaced by similar ones of our own.
+**The PC looks and behaves like a real Windows PC:** desktop, taskbar, windows, Start menu, the same places and names for settings. Only the tools needed for the jobs can be opened, for example network settings, printers, Device Manager and Task Manager. The Windows logo and Microsoft's own icons are replaced by similar ones of our own.
 
 The desk also has ports to connect and set up a switch, router or camera before taking it to a client.
 
@@ -253,14 +243,14 @@ Same structure as the company's real CRM, so that new employees recognise it.
 - **Admin account names are in the CRM, passwords are not (proposal).** They are in the password manager.
 
 ### Closet
-All cables, components and connectors a technician needs. **Bold** = first version.
+All cables, components and connectors a technician needs.
 
-- **Cables:** **patch cables**, **indoor cable reel**, outdoor cable reel, fibre, USB console cable, HDMI, power cords
-- **Connectors:** **RJ45 plugs**, **wall sockets**, couplers, SFP modules, camera power plugs, waterproof joints
-- **Tools:** **crimper**, **cable stripper**, **punch-down tool**, **cable tester**, **screwdrivers**, **ladder**, **label printer**, tone tracer, PoE tester, multimeter, drill, fish tape, laser meter, torch
-- **Spare devices:** **PoE switch**, **camera**, router, access point, recorder, disk, PoE injector, power supplies, UPS battery, fibre converter, LTE router
-- **PC parts:** SSD, RAM, power supply, keyboard, mouse, monitor, Windows USB stick, external disk, USB network adapter
-- **Mounting and safety:** **junction boxes**, brackets, screws, cable ties, trunking, cage nuts, sealant, gloves, goggles, helmet, vest, antistatic strap
+- **Cables: patch cables, indoor cable reel, outdoor cable reel, fibre, USB console cable, HDMI, power cords
+- Connectors: RJ45 plugs, wall sockets, couplers, SFP modules, camera power plugs, waterproof joints
+- Tools: crimper, cable stripper, punch-down tool, cable tester, screwdrivers, ladder, label printer, tone tracer, PoE tester, multimeter, drill, fish tape, laser meter, torch
+- Spare devices: PoE switch, camera, router, access point, recorder, disk, PoE injector, power supplies, UPS battery, fibre converter, LTE router
+- PC parts: SSD, RAM, power supply, keyboard, mouse, monitor, Windows USB stick, external disk, USB network adapter
+- Mounting and safety: junction boxes**, brackets, screws, cable ties, trunking, cage nuts, sealant, gloves, goggles, helmet, vest, antistatic strap
 
 **Bag and car boot are infinite.** What limits the player is stock in the closet, time, and using the wrong part. Used parts are gone until new ones are ordered. The bag is sorted like the closet. (stock: proposal)
 
@@ -313,7 +303,7 @@ A large screen on the wall shows all clients, green or red, and since when. The 
 There are no tickets at the start. The boss teaches, then steps back a little more each day.
 
 ### Day 1: connect your PC and phone
-Every sentence of the boss, and what he says when something goes wrong, is in `day1.md`. In short:
+The full dialogue is in `day1.md`. In short:
 
 The PC is on, but the CRM and mail don't open.
 1. Fetch a patch cable from the closet.
@@ -400,7 +390,7 @@ Example, only to show the form:
 
 **Proposals**
 - If too many jobs fall on one day, the less urgent ones move to the next.
-- About 6 jobs for each client, 120 in all. For the first version, 10 at the lawyers' office.
+- About 6 jobs for each client, 120 in all.
 
 ### All 20 clients
 
@@ -460,61 +450,13 @@ Restaurant, cinema and supermarket are inside the mall building. The notary and 
 Mall, sports hall, haulage company, hotel and campsite. Each has a way in and out, two number plate cameras, an intercom and a controller on site, so the ramp also works without internet.
 
 ### Campsite
-The Wi-Fi exam: 40 access points over 500 by 300 metres. It needs a simple radio model with distance, obstacles and channels. Test it first in the CNC hall with two or three access points. (proposal)
+The Wi-Fi exam: 40 access points over 500 by 300 metres. Distance, obstacles and neighbours on the same channel weaken the signal. (proposal)
 
-## 9. Data file: `clients.js`
+### Equipment
+Few models, used again everywhere: RB5009 and CCR2004 routers, CRS328 (PoE), CRS326 (LAN switch at HQ) and CRS317 switches, cAP ax access points, one outdoor access point, one wireless bridge, one LTE router.
 
-All 20 buildings, devices and networks are in this file. Don't draw them again by hand; read them from here.
+## 9. Open questions
 
-- `HQ`: the home base, same form as a client, with `doors`, `windows`, `things`, `rack`, `sockets` and `spots` (where people and the car stand).
-- `CLIENTS`: one entry per client with `no`, `id`, `name`, `from` (who recommends them), `line`, `floors`, `sys` (networks), `care` (rule on site), `hard` (what makes it hard), `contact` and `minutes` (drive from HQ).
-- **Floor:** `n` name, `w` and `h` in metres, `times` if several floors are the same, `rooms`, `d` devices.
-- **Room:** `[name, x, y, width, depth, 'open']`. `'open'` means no roof.
-- **Device:** `[type, x, y, name, network]`. The network is given only when it's not the usual one.
-- `VIDEO`: which cameras are live or stored, LAN or WAN, and why.
-- `build(client)`: returns every device with address, switch, port, cable length and video setting.
-
-Missing for the 20 clients: doors, windows, stairs, furniture, the provider's box, wall sockets and **the settings of their routers and switches** (HQ has them). Without settings, no client network runs in the core. Missing everywhere: heights.
-
-## 10. Technical plan (proposal)
-
-- **The network core is ready for day 1.** It comes from the lab and needs no browser: `core/engine.js`, `schema.js`, `config.js`, `cli.js`.
-- **`hq-setup.js`** holds the settings of the router, both switches and the access point at HQ, and the class `World`. The 3D world talks only to `World`. How to use it, and all other prepared files, is in `instructions.md`.
-- **At the start of the game HQ already runs:** Marko's PC, printer, server, monitoring screen, cameras, recorder and Wi-Fi. Only the player's part is missing: his PC, the cable from panel 07 to the switch, and his phone.
-- **`test/day1.test.js`** plays day 1 and all network mistakes from `day1.md`. Run it after every change: `node test/day1.test.js`.
-- **The screens of the PC and phone are web pages inside Godot**, shown by an addon such as Godot CEF (Godot 4.5 and later). Then the lab's WinBox can be reused instead of being built again, and the network core runs in the same page. No second program is needed. **Not tested yet: this is the first thing to try.**
-- **If the addon doesn't work well:** the core runs as a small local program (Node) beside Godot, and the screens are built in Godot.
-- **The core doesn't do:** the text of the Windows commands (it only delivers the values), how long a device takes to start, and mobile data of the phone. Godot does those.
-- **One truth:** lights, pings, pictures and case checks all come from the core. The 3D world never decides by itself whether something works.
-- **PC and phone screens** go full screen when used, so that the text stays readable.
-- **Rooms come from the data**, built from one set of walls, floors and doors.
-- **Few network models:** RB5009 and CCR2004 routers, CRS328 (PoE), CRS326 (LAN switch at HQ) and CRS317 switches, cAP ax, one outdoor access point, one wireless bridge, one LTE router. Check ports and power on MikroTik's website before modelling, and leave the logo off.
-
-## 11. Build order
-
-0. **The screen test:** a plain cube with a web page on it in Godot. Typing, clicking and reading must work, and the page must be able to talk to Godot.
-1. **The look test** from section 3: one corner of HQ.
-2. **Day 1 at HQ, nothing else.** Office, closet, server room, PC with terminal, CRM and mail as simple pages, WinBox to look at, phone with Wi-Fi and chat, the boss.
-3. Day 2, with WinBox working fully.
-4. Day 3: lawyers' office, map and car.
-5. The first jobs alone, happiness and the four starting clients: lawyers, school, factory, mall.
-6. Recommendations and the other 16 clients, campsite last.
-
-### Day 1 is finished when
-- [ ] A person who has never seen the game connects the PC and phone without outside help.
-- [ ] Every wrong plug gives the result it would give in real life.
-- [ ] Unplugging any cable stops the internet on the PC, and the light goes out.
-- [ ] Picking up a cable, putting it into a hand and plugging it in works without thinking after three tries.
-- [ ] Typing and clicking on the PC feels like a real PC, and everybody finds the way to stand up again.
-- [ ] Text on the PC and phone is easy to read.
-- [ ] The boss explains every term once.
-- [ ] Nothing on the screen exists only in the game.
-
-**Then decide:** is plugging in cables by hand fun, and is the PC comfortable to use? If not, change that before building any client.
-
-## 12. Open questions
-
-1. The router and switch settings of the lawyers' office, then of the other clients.
-2. The lines for days 2 and 3. The jobs from day 4 are written as we go.
-3. Settings: volume, mouse speed, text size, pause.
-4. "ITPro" is already the name of an IT news site and of training products. Fine inside the company; check it before the game is sold or shown in public.
+1. The lines for days 2 and 3. The jobs from day 4 are written as we go.
+2. What the settings menu offers: volume, mouse speed, text size, pause.
+3. "ITPro" is already the name of an IT news site and of training products. Fine inside the company; check it before the game is sold.

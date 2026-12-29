@@ -1,6 +1,6 @@
 # ITpro: day 1, every line of the boss
 
-Belongs to `design.md`. The building is `HQ` in `clients.js`. Changing a text here changes nothing else.
+Only the dialogue. The world is described in `design.md`, the tools are in `instructions.md`.
 
 ## How to read this
 - **B** = Marko the White, the boss, in the RPG box with his face. One row = one box, 140 characters at most.

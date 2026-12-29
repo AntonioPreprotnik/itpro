@@ -1,35 +1,52 @@
-# ITpro: how to use the prepared files
+# ITpro: tools and how to use them
 
-For Claude Code. Read this first, then `design.md`, then `day1.md`.
+For Claude Code. This document says **with which tools and in which order** the game is built. What the world looks like and how it behaves is only in `design.md`. If something is missing there, ask; don't decide it here.
 
-ITpro is a first-person game in Godot 4 about an IT technician. The decisions are made, the network already runs, and the dialogue of day 1 is written. What is missing is everything you can see: the 3D world, the screens and the sounds.
+## 1. Tools
 
-## 1. The files
+| Tool | For what |
+|---|---|
+| **Godot 4.5 or later**, renderer Forward+ | The game |
+| **Blender** through MCP | The models, exported as `.glb` |
+| **Godot CEF**, addon from the Asset Library | Shows web pages on surfaces in 3D: the screens of the PC and phone. Not tested in this project yet |
+| **Node.js** | Runs the network test |
+| **Git with LFS** | One commit for each approved step |
+
+## 2. Files
 
 | File | What it is | May you change it? |
 |---|---|---|
-| `design.md` | All decisions about the game | Only after asking. Points marked (proposal) are not confirmed |
-| `day1.md` | Every line of day 1, when it comes, and what happens after mistakes | Texts: no. Triggers: only after asking |
-| `clients.js` | HQ and 20 clients: rooms, devices, networks, people | Add missing things (heights, doors). Keep the rest |
+| `design.md` | The world | Only after asking. Points marked (proposal) are not confirmed |
+| `day1.md` | Every line of day 1 with its trigger | Texts: no. Triggers: only after asking |
+| `clients.js` | HQ and 20 clients: rooms, devices, networks, people | Add what is missing. Keep the rest |
 | `hq-setup.js` | The running network of HQ, and the class `World` | Extend it. Keep the names of the functions |
 | `core/` | The network simulation | Only for a real fault, and only with a test that shows it |
 | `test/day1.test.js` | Plays day 1 without 3D | Add checks. Never remove one to make it pass |
-| `plans.html` | Drawings of all buildings, reads `clients.js`. Open it in a browser | no |
 | `test/browser.html` | Shows that everything also runs in a web page | no |
+| `plans.html` | Drawings of all buildings, reads `clients.js` | no |
 | `from-lab/` | WinBox windows as a web page, to be reused | Copy from it. Not playable by itself |
 
-Test after every change: `node test/day1.test.js`. The last line must be `all good`.
+**Read `design.md` only where you need it:**
 
-## 2. Rules
+| You work on | Section |
+|---|---|
+| anything, once at the beginning | 1 |
+| models, light, colours, sound | 3 |
+| keys, hands, items, PC and laptop | 4 |
+| HQ, rack, closet, phone, programs | 5 |
+| dialogue box and notepad | 3 |
+| clients, happiness, jobs | 7 |
+| addresses, networks, equipment | 8 |
 
-1. **The network core decides what works.** The 3D world tells it what is plugged in and asks what happens. Never switch on a light, open a page or give out an address on your own.
-2. **Realism first.** No button, menu or tool that doesn't exist in real life.
-3. **Only invented data.** No real companies, people, addresses or logos.
-4. **Small steps.** After each one start the game, take a screenshot, and look at it before you go on.
-5. **Ask before you add something** that isn't in `design.md`.
-6. **Say what doesn't work.** Don't hide a problem behind a pretty picture.
+## 3. How to work
 
-## 3. The network: `World`
+1. **The network core decides what works.** The 3D side tells it what is plugged in and asks what happens. Never switch on a light, open a page or give out an address on your own.
+2. **Small steps.** After each one start the game, take a screenshot, and look at it before you go on.
+3. **Test after every change:** `node test/day1.test.js`. The last line must be `all good`.
+4. **Say what doesn't work.** Don't hide a problem behind a pretty picture.
+5. **Commit only after a step was approved.** The repository is public: nothing real goes into it, no screenshots of real systems either.
+
+## 4. The network: `World`
 
 In Node: `const { World } = require('./hq-setup.js')`.
 In a web page, load in this order: `core/engine.js`, `core/schema.js`, `core/config.js`, `core/cli.js`, `clients.js`, `hq-setup.js`. Then `new ITpro.World()`. `test/browser.html` shows it.
@@ -74,50 +91,68 @@ w.opens('pc-you', 'crm');                   // true. Also 'mail'
 | `clock(day, hour, minute)` | Set this whenever the clock of the game moves. Logs and leases use it |
 | `save()`, `World.load(text)` | The whole network as text for the save file |
 
-**What `World` doesn't know, and Godot has to do**
+**What `World` can't do, so Godot does it**
 - **Cable length:** check whether the cable reaches before you call `put`.
-- **Waiting:** the core answers at once. Show 2 seconds between click and light, and 1 to 2 minutes of game time until a router or switch has started.
-- **Mobile data of the phone:** when it is on, pages open even without Wi-Fi. That is trap R18 in `day1.md`.
+- **Waiting times:** the core answers at once.
+- **Mobile data of the phone:** when it is on, pages open even without Wi-Fi.
 - **Text of `ipconfig` and `ping`:** write it like Windows does, with the values from `World`.
 - **Items:** what is in the closet, the bag and the hands.
 
-## 4. The buildings: `clients.js`
+## 5. The buildings: `clients.js`
 
-- `HQ` and `CLIENTS` use metres. `x` goes to the right, `y` goes down on the plan. In Godot: `x` stays `x`, and `y` becomes `z`.
-- Room `[name, x, y, width, depth, 'open']`. `'open'` = no roof.
-- Device `[type, x, y, name, network, port]`. The types are explained at the top of the file.
+- Everything is in metres. `x` goes to the right, `y` goes down on the plan. In Godot `x` stays `x`, and `y` becomes `z`.
+- Floor: `n` name, `w` and `h` size, `times` if several floors are the same, `rooms`, `d` devices.
+- Room: `[name, x, y, width, depth, 'open']`. `'open'` = no roof.
+- Device: `[type, x, y, name, network, port]`. The types are explained at the top of the file.
+- A client also has `no`, `from` (who recommends him), `contact`, `minutes` (drive), `line`, `sys` (networks), `care` (rule on site), `hard`.
 - `HQ` also has `doors`, `windows`, `things` (furniture), `rack` (from top to bottom, with power sockets), `sockets` (wall sockets) and `spots` (where people and the car stand).
+- `build(client)` gives every device with address, switch, port and cable length. `VIDEO` says which cameras are live, stored, LAN or WAN.
 - Build walls from the rooms by script. Two rooms that touch share one wall.
-- On the plan the devices of the rack stand side by side. In the game they are in **one rack** at `HQ.rack`, in the order of `units`.
-- **Heights are missing.** Use: walls 2.8, doors 2.1, desk 0.75, wall sockets 0.3, cameras 2.5, access point on the ceiling. A rack unit is 4.45 cm high.
-- `build(client)` gives every device with address, switch and port.
+- On the plan the devices of the rack stand side by side. Put them into **one rack** at `HQ.rack`, in the order of `units`.
+- **Missing for the 20 clients:** doors, windows, stairs, furniture, wall sockets, the provider's box, and the settings of routers and switches. Without settings, no client network runs.
 
-## 5. The dialogue: `day1.md`
+## 6. The dialogue: `day1.md`
 
 - Read the tables with a small script and turn them into data. Don't type the texts again.
-- `B` = Marko in the box with his face, `K` = key hint, `R` = reaction to something else.
-- `{pc}`, `{phone}`: put in `address('pc-you')` and `address('phone-you')`. `{pc-end}`, `{phone-end}`: only the last number.
-- **"Done when" is asked from `World`**, not from the order of clicks. Example, scene 3: `light('pc-you:nic')` is true and the cable is in the LAN switch.
-- How the box and the notepad work: `design.md`, section 3.
+- Placeholders: `{pc}` is `address('pc-you')`, `{phone}` is `address('phone-you')`.
+- Ask `World` whether a scene is done, never the order of clicks. Example, scene 3: `light('pc-you:nic')` is true and the cable is in the LAN switch.
 
-## 6. The screens
+## 7. The screens
 
-- PC and phone are web pages on a surface in 3D, shown by an addon. First choice: Godot CEF from the Asset Library (Godot 4.5 or later). **Not tested yet.**
+- The addon can load pages from the project (`res://`) and pass messages between the page and Godot in both directions.
 - `World` runs inside that page. The page must stay loaded when nobody looks at it.
 - WinBox: reuse `from-lab/winbox.js` and `from-lab/ui.js`. `index.html` and `app.js` show how the lab starts them. Remove the lab's own help strip and texts.
-- If the addon is too slow or doesn't take the keyboard: stop and say so, before you build something else.
+- If the addon is too slow or doesn't take the keyboard: stop and say so. The other way would be to run the core as a small Node program beside Godot and build the screens in Godot. Don't start that without asking.
 
-## 7. The order of work
+## 8. The models
 
-Stop after every step and show the result.
+- One shared colour palette for all models instead of a texture for each.
+- Build a thing once and use it again: one desk, one chair, one door, one rack, in different colours.
+- Check ports, lights and size of a network device on the maker's website before you model it. Leave the logo off.
+- It must run on an office PC without a gaming graphics card: 60 pictures per second at 1080p.
 
-0. **Screen test.** Empty room, table, monitor. A page with a text field and a button. `E` gives keyboard and mouse to the page, `Esc` held for one second gives them back. Then load `World` in the page, plug in two cables from Godot, and show the light as a green lamp in 3D.
-1. **Look test.** One corner of HQ with desk, closet and rack, as in `design.md`, section 3.
+## 9. The order of work
+
+**Stop after every step and show the result. Go on only after it was approved.**
+
+0. **Screen test.** Empty room, table, monitor. A page with a text field and a button, and the keyboard and mouse go to the page and back, with the keys from `design.md`, section 4. Then load `World` in the page, plug in two cables from Godot, and show the light as a green lamp in 3D. Write down what works, what feels slow, and whether text is easy to read.
+1. **Look test.** Only one corner of HQ: the desk with the PC, the open closet and the rack, with final light and colours and the sound of one plug, as in `design.md`, section 3. If it doesn't look right, the style is changed here and not in 200 finished models.
 2. **HQ from the data:** all rooms, doors, windows, furniture, walking.
-3. **Hands and cables:** closet, inventory, both hands, plugging in and pulling out, lights.
+3. **Hands and cables:** closet, inventory, both hands, plugging in and pulling out, lights. Only patch cables for now.
 4. **Dialogue box, notepad and Marko.**
-5. **PC:** desktop, terminal, browser with CRM, mail, WinBox to look at.
+5. **PC:** desktop, terminal, browser with CRM, simple mail, WinBox to look at.
 6. **Phone:** Wi-Fi, mobile data, chat.
-7. **Day 1 from start to finish**, with all reactions. Then the checklist in `design.md`, section 11.
+7. **Day 1 from start to finish**, with all reactions, then the checklist below.
+8. **Day 2:** the tools for cables, WinBox to change things, password manager, camera software to watch.
+9. **Day 3:** lawyers' office with its router settings, map and car, ladder and screwdriver.
+10. **The first jobs alone** at the four starting clients. Ordering website, ramp software and remote connection when a job needs them.
+11. **The other 16 clients.** Test the Wi-Fi signal in the CNC hall before the campsite, which comes last.
 
-Never start step 2 before step 1 has been approved.
+### Checklist for day 1
+- [ ] A person who has never seen the game connects the PC and phone without outside help.
+- [ ] Every wrong plug gives the result it would give in real life.
+- [ ] Unplugging any cable stops the internet on the PC, and the light goes out.
+- [ ] Picking up a cable and plugging it in works without thinking after three tries.
+- [ ] Typing and clicking on the PC feels like a real PC, and everybody finds the way to stand up again.
+- [ ] Text on the PC and phone is easy to read.
+- [ ] Nothing on the screen exists only in the game.

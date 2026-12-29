@@ -2,7 +2,7 @@
 
 A first-person game about an IT technician, made with Godot 4 and Blender.
 
-- Start with `instructions.md`. All decisions are in `design.md`.
+- `design.md`: the world. `instructions.md`: the tools and the order of work. `day1.md`: the dialogue of day 1.
 - Drawings of all buildings: open `plans.html` in a browser.
 - Test the network of day 1: `node test/day1.test.js`. The last line must be `all good`.
 
