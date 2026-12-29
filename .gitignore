@@ -22,3 +22,7 @@ Thumbs.db
 
 # Real screenshots, never public
 reference/real/
+
+# Made by tools/setup.ps1: paths of this PC, and pictures of the running game
+.mcp.json
+.mcp/

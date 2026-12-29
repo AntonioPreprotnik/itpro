@@ -634,3 +634,4 @@ The models only decide how things look and which pages they have. Another one of
 
 1. The lines for days 2 and 3. The jobs from day 4 are written as we go.
 2. What the settings menu offers: volume, mouse speed, text size, pause.
+3. Flat colours, as in section 3, or coarse pixels as in Minecraft. The look test shows both.
