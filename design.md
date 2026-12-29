@@ -54,14 +54,28 @@ A short timeline shows where the first clue was, what the player tried, and what
 
 ## 3. Look and feel
 
-**In one sentence:** a tidy toy world in which the equipment is real.
+**In one sentence:** everything is built from blocks, the equipment too. What is real about it is how it works, not how it is drawn.
 
-### Style
-- **Rooms, furniture, cars and people are blocky:** simple boxes with slightly rounded edges, flat colours, no noisy textures.
-- **Devices are true to size and layout.** The number and order of ports, the lights, the plugs and the labels are like in real life, because that is what people learn from.
+### One style for everything
+A cable, a switch, a desk, a car and Marko must look as if the same person made them on the same day. **Nothing in the world is drawn more realistically than the rest.**
+
+- **Everything consists of boxes.** No round pipes, no smooth curves, no soft shapes. A cable has a square cross-section and bends in short straight pieces. A coffee cup is square. Marko is made of boxes.
+- **Only two block sizes.** Big things (walls, furniture, cars, people) sit on a grid of 1/16 metre. Small things (devices, plugs, cables, tools, phone) sit on a grid of half a centimetre. Nothing in between and nothing finer.
+- **Flat colours only,** all from one palette. No photos, no scratches, no wood grain, no brushed metal, no shine or mirror effects. Metal is a grey, glass is a light blue you can see through.
+- **All edges are the same:** sharp, without outlines.
+- **The same light falls on everything.** No thing has its own effects. Only port lights, screens and lamps glow.
+- **Lettering in the world** (port numbers, labels, signs) uses one single plain font.
+- **Movement fits too:** short and simple. Doors turn, plugs slide in, people have few movements. Nothing swings or wobbles like in a film.
+
+**What stays true to life in blocks:** the size of the devices, the number and order of the ports, where the lights are, and which plug fits where. That is what people learn from. A switch with 24 ports has 24 square holes in two rows, in the same flat colours as the desk it stands beside.
+
+**The only exception is what is shown on a screen.** Windows, WinBox and the phone look real there, because people have to recognise them. The monitor and the phone themselves are blocks like everything else.
+
+**When in doubt, simpler.** If one thing looks better made than its neighbour, it is made simpler, not the neighbour finer.
+
 - Our own look. No blocks, figures, fonts or sounds copied from Minecraft or any other game.
-- Walls, doors and furniture sit on a grid of 0.5 metres. Devices have their real size in centimetres.
-- **Heights:** walls 2.8 metres, doors 2.1, desks 0.75, wall sockets 0.3, cameras 2.5. Access points hang on the ceiling. One rack unit is 4.45 cm.
+- Walls, doors and furniture are placed on a grid of 0.5 metres.
+- **Heights:** walls 2.8 metres, doors 2.1, desks 0.75, wall sockets 0.3, cameras 2.5. Access points hang on the ceiling. One rack unit is 4.45 cm, rounded to the small grid.
 - Light does most of the work: soft shadows, daylight through windows, darker cellars and server rooms, glowing port lights.
 
 ### Colours
@@ -82,7 +96,7 @@ A short timeline shows where the first clue was, what the player tried, and what
 - No head movement while walking by default, and the field of view can be changed. Many new employees will not be gamers, and some get motion sick.
 - Keys and hands are in section 4.
 - **Step close:** look at a rack, wall socket or the back of a PC and press `E`. A camera on the wall is close enough from the ladder; there, `E` takes hold of it. The view moves in front of it, so that ports and labels are large and easy to read. Both hands work there as usual.
-- Cables hang and bend, and stay where you left them.
+- Cables hang in steps, and stay where you left them.
 
 ### What it should feel like
 - **Every action answers.** A plug clicks, a light comes on, a screen fills with life. This is the reward, not points or coins.
@@ -132,7 +146,7 @@ Proposals:
 - Quiet music at HQ and in the car. None on site, because there you listen.
 
 ### People
-- Blocky figures with simple faces that show five moods, one for every two points of happiness.
+- Faces are simple and flat. They show five moods, one for every two points of happiness.
 - Everyone is recognisable by one thing: **Marko the White**, the boss, by his white hair and white coffee cup, the CNC boss by his ear protectors, the lawyer by her stack of files.
 - Short sentences. Clients are laymen and describe what they see.
 - Robert Vidas, manager of the mall, is the difficult one: always on the phone, everything is urgent, and he forgets to say what he changed himself.

@@ -126,7 +126,11 @@ w.opens('pc-you', 'crm');                   // true. Also 'mail'
 
 ## 8. The models
 
-- One shared colour palette for all models instead of a texture for each.
+- **Before every model:** read "One style for everything" in `design.md`, section 3.
+- **The style scene:** one Godot scene in which every finished model stands beside the others, under the same light: desk, chair, rack, switch, cable, plug, crimper, phone, car, Marko. After each new model, put it in there and take a screenshot of all of them together. If one stands out, change that one before you go on.
+- One material with the shared palette for all models. A model never brings its own material or texture.
+- In Blender: only boxes on the grid, flat shading, no bevel, no subdivision, no smooth shading.
+- Never load finished models from the internet or a library. They always look different.
 - Build a thing once and use it again: one desk, one chair, one door, one rack, in different colours.
 - Check ports, lights and size of a network device on the maker's website before you model it. Leave the logo off.
 - It must run on an office PC without a gaming graphics card: 60 pictures per second at 1080p.
@@ -136,7 +140,7 @@ w.opens('pc-you', 'crm');                   // true. Also 'mail'
 **Stop after every step and show the result. Go on only after it was approved.**
 
 0. **Screen test.** Empty room, table, monitor. A page with a text field and a button, and the keyboard and mouse go to the page and back, with the keys from `design.md`, section 4. Then load `World` in the page, plug in two cables from Godot, and show the light as a green lamp in 3D. Write down what works, what feels slow, and whether text is easy to read.
-1. **Look test.** Only one corner of HQ: the desk with the PC, the open closet and the rack, with final light and colours and the sound of one plug, as in `design.md`, section 3. If it doesn't look right, the style is changed here and not in 200 finished models.
+1. **Look test.** Only one corner of HQ: the desk with the PC, the open closet and the rack, with final light and colours and the sound of one plug, as in `design.md`, section 3. Judge the style scene as well: does everything look as if one person made it? If it doesn't look right, the style is changed here and not in 200 finished models.
 2. **HQ from the data:** all rooms, doors, windows, furniture, walking.
 3. **Hands and cables:** closet, inventory, both hands, plugging in and pulling out, lights. Only patch cables for now.
 4. **Dialogue box, notepad and Marko.**
