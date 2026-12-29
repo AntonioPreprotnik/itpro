@@ -1,5 +1,5 @@
 {
- "note": "The look of WinBox 4.5, light. Sizes in pixels at 100 percent. \"measured\" was measured on the connect window of the real program. \"assumed\" was never compared with the real program: correct it as soon as there is a picture.",
+ "note": "The look of WinBox 4.5, light. Sizes in pixels at 100 percent. \"measured\": measured on the connect window of the real program. \"seen\": taken from pictures that users of WinBox 4.5 posted in the MikroTik forum in November and December 2026; layout and content are right, sizes and colours are read by eye. \"assumed\": never seen in 4.5, correct it as soon as there is a picture.",
  "measured": {
   "colours": {
    "ground": "#eef0f1",
@@ -102,37 +102,112 @@
  "assumed": {
   "colours": {
    "secondary text": "#5c656b",
-   "comments": "#1192f0",
    "selected row": "#cae7fc",
-   "faulty rows": "#c3131e",
-   "terminal ground": "#0c0d0e",
-   "terminal text": "#e6e8ea"
+   "faulty rows": "#c3131e"
   },
   "fixedFont": "assets/fonts/GeistMono-Regular.ttf",
   "menu": {
    "width": 138,
    "rowHeight": 24
   },
-  "window": {
-   "titleHeight": 29,
-   "cornerRadius": 5,
-   "buttons": [
-    "maximise",
-    "close"
-   ],
-   "shadow": true
-  },
-  "topBar": [
-   "Undo",
-   "Redo",
-   "Safe Mode",
-   "Disconnect"
-  ],
-  "icons": "all in assets/icons/winbox",
-  "comment": "own row above the entry, starts with ;;;",
+  "icons": "our own in assets/icons/winbox, in the pictures the menu icons are only place holders",
   "disabled": "grey",
   "dynamic": "italic",
   "closedField": "small button with +",
-  "dark": "WinBox has a dark version too, its colours are unknown"
+  "dark": {
+   "note": "from MikroTik's own pictures of 2024, version 4 before it was finished. Text became brighter in 4.5",
+   "ground": "#1d252d",
+   "rows": "#293139",
+   "active title": "#193b55",
+   "blue": "#1192f0"
+  },
+  "formNewRule": "which fields the form of a firewall rule shows at once and which only as a button with +",
+  "leases": "columns and tabs of the DHCP window"
+ },
+ "seen": {
+  "source": "https://forum.mikrotik.com/t/winbox-4-5-released/274230",
+  "mainWindow": {
+   "left": "menu, every entry with a two-coloured icon (dark and blue) and text, an arrow where there is a submenu",
+   "menu": [
+    "Quick Set",
+    "WiFi",
+    "Interfaces",
+    "WireGuard",
+    "Bridge",
+    "PPP",
+    "Switch",
+    "Mesh",
+    "IP",
+    "IPv6",
+    "MPLS",
+    "Routing",
+    "System",
+    "Queues",
+    "Dot1X",
+    "Files",
+    "Log",
+    "New Terminal",
+    "RADIUS",
+    "Tools",
+    "App",
+    "Container",
+    "Partition",
+    "Make Supout.rif"
+   ],
+   "top": [
+    "Workspace (field)",
+    "New WinBox",
+    "Undo",
+    "Redo",
+    "Safe Mode (a toggle switch)",
+    "Disconnect",
+    "menu"
+   ],
+   "bottom": [
+    "identity",
+    "address / architecture / board / version",
+    "CPU",
+    "memory",
+    "uptime",
+    "date and time"
+   ]
+  },
+  "listWindow": {
+   "title": "icon, name in strong, then the tabs in the same row",
+   "titleActive": "#c4e0f5",
+   "titleInactive": "#cdd1d4",
+   "toolbarLeft": [
+    "New (box with plus)",
+    "Enable (triangle)",
+    "Disable (two bars)",
+    "Remove (x)",
+    "Comment (speech bubble)"
+   ],
+   "toolbarRule": "grey as long as no row is selected; only icons without words when there is no space",
+   "toolbarRight": [
+    "Find",
+    "Filter",
+    "saved filter, normally: all"
+   ],
+   "filterRow": "field, contains, value, +, -, Apply",
+   "columns": "first # where the order matters, then a flag for the flags",
+   "comment": "own row above the entry, plain black text, without ;;;",
+   "actions": "round green sign for accept, square red sign for drop, before the word",
+   "protocol": "number and name: 6 (tcp), 17 (udp)"
+  },
+  "formWindow": {
+   "title": "light blue: icon, kind of entry, arrow, name in a lighter box",
+   "ground": "#eef0f1, fields are white",
+   "tabs": "own row below the title, ground #cdd1d4",
+   "right": "Copy, below it Actions with the commands",
+   "bottom": "right: Cancel grey, Apply and OK both blue; Apply is grey when nothing was changed",
+   "units": "small grey box at the end of the field"
+  },
+  "terminal": {
+   "ground": "#ffffff",
+   "text": "#000000",
+   "prompt": "user blue, device green"
+  },
+  "connectionLost": "white box in the middle: broken link, 'Connection lost!', address in strong, the reason in blue, 'Reconnecting in 9 sec.', blue buttons Try Now and Close"
  }
 }

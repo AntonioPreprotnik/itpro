@@ -26,7 +26,7 @@ For Claude Code. This document says **with which tools and in which order** the 
 | `core/` | The network simulation | Only for a real fault, and only with a test that shows it |
 | `test/day1.test.js` | Plays day 1 without 3D | Add checks. Never remove one to make it pass |
 | `src/Network.cs` | The way from C# to the network. Knows nothing about Godot | Extend it |
-| `reference/winbox/` | The look of WinBox 4.5: seven pictures and `look.json`, which says what was measured on the real program and what is only assumed. `winbox-lab.js` has titles and details. Only to look at, nothing in it is run | Correct what is assumed when there is a real picture |
+| `reference/winbox/` | The look of WinBox 4.5: five pictures and `look.json`, which says what was measured on the real program, what was seen in pictures of it, and what is only assumed. The menu icons in the pictures are placeholders. `winbox-lab.js` has titles and details; where it differs from `look.json`, `look.json` counts. Only to look at, nothing in it is run | Correct what is assumed when there is a real picture |
 | `assets/icons/winbox/`, `assets/fonts/` | The icons and fonts of WinBox, ready for Godot. The icons are white, so that Godot can colour them | Add more in the same style |
 
 **Read `design.md` only where you need it:**
@@ -134,7 +134,7 @@ net.Opens("pc-you", "crm");                  // true. Also "mail"
 - Two themes: one for Windows (desktop, taskbar, settings, terminal, mail, CRM), one for WinBox. WinBox doesn't look like a Windows program inside, only its outer frame does.
 - **WinBox looks like the real WinBox 4.5.** The target is the real program first, then the pictures in `reference/winbox/`. Turn `look.json` into one Godot theme and take every colour, size and font from there. If a real picture and the reference differ, the real one counts.
 - **Check it by comparing:** open the same window as in the picture, take a screenshot at 1280 x 760, put both side by side, and correct the difference.
-- **What is in the windows** comes from data: `Json("Lab.MENU")` gives the menus, `core/schema.js` the fields and columns. Write one list window and one form window that build themselves from that, not a window for every menu.
+- **What is in the windows** comes from data: the left menu has all entries of `look.json` in that order, `Json("Lab.MENU")` says which of them can be opened, `core/schema.js` the fields and columns. Write one list window and one form window that build themselves from that, not a window for every menu.
 - The CRM and mail are also Godot interfaces that only look like pages in a browser window. Whether they open is decided by `Opens`.
 
 ## 8. The models
