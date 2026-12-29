@@ -19,3 +19,6 @@ node_modules/
 Thumbs.db
 .vscode/
 .vs/
+
+# Real screenshots, never public
+reference/real/

@@ -234,20 +234,21 @@ If nobody holds the camera when the last screw comes out, it falls. On concrete 
 |---|---|
 | Terminal | `ipconfig`, `ping`, `tracert` and so on |
 | WinBox | Manage all MikroTik devices, as in the lab |
-| CRM website | Clients, cases, network details |
-| Online mail | Read and reply |
-| Camera software | One program for all clients: watch live, search recordings, add cameras to a recorder |
+| CRM website, like EspoCRM | Clients, cases, network details |
+| Online mail, like SOGo | Read and reply |
+| Easy7 Smart Client Express | One program for the Tiandy cameras of all clients: watch live, search recordings, add devices |
+| Browser | Web pages of cameras and recorders, CRM, mail, ordering website |
 | Password manager (proposal) | Passwords, kept out of the CRM |
 | Ordering website | Order parts, with specifications and delivery time |
 | Ramp software | Our own program for all ramps |
-| Remote connection | Work on a client's PC |
+| AnyDesk | Work on a client's PC |
 
 **The PC looks and behaves like a real Windows PC:** desktop, taskbar, windows, Start menu, the same places and names for settings. Only the tools needed for the jobs can be opened, for example network settings, printers, Device Manager and Task Manager. The Windows logo and Microsoft's own icons are replaced by similar ones of our own.
 
 The desk also has ports to connect and set up a switch, router or camera before taking it to a client.
 
 ### CRM
-Same structure as the company's real CRM, so that new employees recognise it.
+Looks and works like EspoCRM, so that new employees recognise it.
 
 - **Accounts:** clients. **Branches:** their sites. **Contacts:** who to call and who has the key.
 - **Cases:** the jobs. **Tasks and Calendar:** planned work.
@@ -479,7 +480,7 @@ He stands beside you, so he doesn't pick up: his phone rings in the room. From d
 ### Day 2: the tools (proposal)
 1. The CRM and the first case: the entrance camera at the lawyers' office is dead.
 2. Crimp a cable and test it.
-3. Prepare the new camera at the desk. In socket 07 it stays dark, in socket 08 it gets power. Then find it, give it its address, save the password.
+3. Prepare the new camera at the desk. In socket 07 it stays dark, in socket 08 it gets power. A new camera has the address `192.168.1.2` and no password yet: find it, activate it with a password, give it its address, save the password.
 4. On a practice router, lock yourself out. Then do the same with Safe Mode.
 5. Load the car.
 
@@ -611,7 +612,12 @@ The Wi-Fi exam: 40 access points over 500 by 300 metres. Distance, obstacles and
 ### Equipment
 Few models, used again everywhere: RB5009 and CCR2004 routers, CRS328 (PoE), CRS326 (LAN switch at HQ) and CRS317 switches, cAP ax access points, one outdoor access point, one wireless bridge, one LTE router.
 
+**Cameras and recorders are Tiandy**, in different models: dome, bullet, a movable one, and one for number plates. They are set up on their own web page. (which models: open)
+
+**Every program and every device page looks and works like the real one.** Same place, same names, same steps. Nothing is simplified so that it fits the game. What the player can't use here is still visible.
+
 ## 9. Open questions
 
 1. The lines for days 2 and 3. The jobs from day 4 are written as we go.
-2. What the settings menu offers: volume, mouse speed, text size, pause.
+2. Which Tiandy models, and the makers of printer, UPS, provider's box, intercom and password manager.
+3. What the settings menu offers: volume, mouse speed, text size, pause.
