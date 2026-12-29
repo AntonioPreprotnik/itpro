@@ -25,7 +25,8 @@ For Claude Code. This document says **with which tools and in which order** the 
 | `core/` | The network simulation | Only for a real fault, and only with a test that shows it |
 | `test/day1.test.js` | Plays day 1 without 3D | Add checks. Never remove one to make it pass |
 | `src/Network.cs` | The way from C# to the network. Knows nothing about Godot | Extend it |
-| `reference/winbox-lab.js` | How WinBox looked in the lab: window titles, closed fields, toolbar. Only to read, it is never run | no |
+| `reference/winbox/` | The look of WinBox: eight pictures, all colours and sizes in `look.json`, and `winbox-lab.js` with titles and details. Only to look at, nothing in it is run | no |
+| `assets/icons/winbox/`, `assets/fonts/` | The icons and fonts of WinBox, ready for Godot. The icons are white, so that Godot can colour them | Add more in the same style |
 
 **Read `design.md` only where you need it:**
 
@@ -128,7 +129,9 @@ net.Opens("pc-you", "crm");                  // true. Also "mail"
 
 - PC and phone are Godot interfaces made of Control nodes. Show them on the monitor in 3D through a SubViewport, and full screen as soon as the player sits down. It is the same interface both times.
 - Give the PC one theme file for colours, fonts and window frames, so that all programs look like one Windows.
-- **WinBox:** don't draw every window by hand. `Json("Lab.MENU")` gives the menus, `core/schema.js` all fields and columns. Write one window that builds itself from that. `reference/winbox-lab.js` shows titles and details.
+- **WinBox looks exactly as in the lab.** The pictures in `reference/winbox/` are the target. Turn `look.json` into one Godot theme and take every colour, size and font from there.
+- **Check it by comparing:** open the same window as in the picture, take a screenshot at 1280 x 760, put both side by side, and correct the difference.
+- **What is in the windows** comes from data: `Json("Lab.MENU")` gives the menus, `core/schema.js` the fields and columns. Write one list window and one form window that build themselves from that, not a window for every menu.
 - The CRM and mail are also Godot interfaces that only look like pages in a browser window. Whether they open is decided by `Opens`.
 
 ## 8. The models
@@ -151,7 +154,7 @@ net.Opens("pc-you", "crm");                  // true. Also "mail"
 2. **HQ from the data:** all rooms, doors, windows, furniture, walking.
 3. **Hands and cables:** closet, inventory, both hands, plugging in and pulling out, lights. Only patch cables for now.
 4. **Dialogue box, notepad and Marko.**
-5. **PC:** desktop, terminal, CRM, simple mail, WinBox to look at.
+5. **PC:** desktop, terminal, CRM, simple mail, WinBox to look at. Compare WinBox with the pictures.
 6. **Phone:** Wi-Fi, mobile data, chat.
 7. **Day 1 from start to finish**, with all reactions, then the checklist below.
 8. **Day 2:** the tools for cables, WinBox to change things, password manager, camera software to watch.

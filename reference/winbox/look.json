@@ -1,0 +1,243 @@
+{
+ "note": "The look of WinBox, measured in the lab. All sizes in pixels at 100 percent. The pictures in this folder are 1280 x 760.",
+ "colours": {
+  "bg": {
+   "light": "#dfe1e4",
+   "dark": "#121315",
+   "for": "desktop behind the windows, row of tabs"
+  },
+  "panel": {
+   "light": "#fbfbfc",
+   "dark": "#1c1e21",
+   "for": "windows, menu, lists, active tab"
+  },
+  "panel2": {
+   "light": "#eeeff1",
+   "dark": "#25282c",
+   "for": "title bar, table head, status bar, buttons, row under the mouse"
+  },
+  "ink": {
+   "light": "#131416",
+   "dark": "#eceef0",
+   "for": "text"
+  },
+  "mute": {
+   "light": "#54585e",
+   "dark": "#a3a8af",
+   "for": "secondary text, flags, title of a window that is not active"
+  },
+  "line": {
+   "light": "#c3c6cb",
+   "dark": "#3a3e44",
+   "for": "all lines and borders"
+  },
+  "accent": {
+   "light": "#d94300",
+   "dark": "#ff6a1f",
+   "for": "line above the active tab, comments, OK and Connect, line beside an open submenu, focus"
+  },
+  "accent-ink": {
+   "light": "#ffffff",
+   "dark": "#160800",
+   "for": "text on accent"
+  },
+  "sel": {
+   "light": "#ffe1d3",
+   "dark": "#4a2413",
+   "for": "selected row"
+  },
+  "up": {
+   "light": "#0b7a43",
+   "dark": "#3ecf83",
+   "for": "icons New and Enable"
+  },
+  "down": {
+   "light": "#c3131e",
+   "dark": "#ff6b70",
+   "for": "icons Disable and Remove, faulty rows"
+  },
+  "warn": {
+   "light": "#8f5b00",
+   "dark": "#f2b13c",
+   "for": "rows with a warning"
+  },
+  "term": {
+   "light": "#0c0d0e",
+   "dark": "#0c0d0e",
+   "for": "ground of the terminal"
+  },
+  "term-ink": {
+   "light": "#e6e8ea",
+   "dark": "#e6e8ea",
+   "for": "text of the terminal"
+  }
+ },
+ "fonts": {
+  "text": "assets/fonts/Geist-Regular.ttf",
+  "strong": "assets/fonts/Geist-SemiBold.ttf",
+  "fixed": "assets/fonts/GeistMono-Regular.ttf",
+  "fixedStrong": "assets/fonts/GeistMono-SemiBold.ttf"
+ },
+ "main": {
+  "deviceTabs": {
+   "paddingTop": 4,
+   "paddingSide": 8,
+   "tabPadding": [
+    3,
+    12
+   ],
+   "activeLineTop": 2
+  },
+  "topBar": {
+   "padding": [
+    5,
+    10
+   ],
+   "nameSize": 15,
+   "nameFont": "strong",
+   "infoSize": 12,
+   "infoFont": "fixed",
+   "buttonGap": 5
+  },
+  "menu": {
+   "width": 138,
+   "rowHeight": 27,
+   "textSize": 14,
+   "padding": [
+    3,
+    10
+   ],
+   "submenuIndent": 10,
+   "submenuLineLeft": 2
+  }
+ },
+ "window": {
+  "border": 1,
+  "cornerRadius": 5,
+  "titleHeight": 29,
+  "titleSize": 13,
+  "titleFont": "strong when active, text when not",
+  "shadowActive": {
+   "offsetY": 8,
+   "blur": 26,
+   "opacity": 0.28
+  },
+  "shadow": {
+   "offsetY": 2,
+   "blur": 8,
+   "opacity": 0.14
+  },
+  "resizeEdge": 5,
+  "buttons": [
+   "maximise",
+   "close"
+  ]
+ },
+ "tabs": {
+  "textSize": 13,
+  "padding": [
+   3,
+   12
+  ],
+  "activeLineTop": 2,
+  "activeFont": "strong"
+ },
+ "toolbar": {
+  "padding": [
+   4,
+   6
+  ],
+  "gap": 2,
+  "buttonHeight": 26,
+  "buttonPadding": [
+   2,
+   7
+  ],
+  "textSize": 13,
+  "icon": 15,
+  "iconGap": 5,
+  "buttonsHaveNoBorder": true,
+  "searchWidth": 130,
+  "searchOnTheRight": true
+ },
+ "table": {
+  "headSize": 12,
+  "headFont": "strong",
+  "headPadding": [
+   4,
+   8
+  ],
+  "textSize": 13,
+  "cellPadding": [
+   3,
+   8
+  ],
+  "flagWidth": 34,
+  "flagSize": 12,
+  "flagFont": "fixed",
+  "commentRowHeight": 19,
+  "comment": "own row above the entry, starts with ;;; , colour accent",
+  "disabled": "colour mute, opacity 0.72",
+  "dynamic": "italic",
+  "lines": "line at half strength between rows and columns",
+  "numbers": "right aligned"
+ },
+ "statusBar": {
+  "height": 28,
+  "padding": [
+   3,
+   8
+  ],
+  "textSize": 13
+ },
+ "form": {
+  "labelWidth": 142,
+  "labelAlign": "right",
+  "textSize": 13,
+  "columnGap": 10,
+  "rowGap": 6,
+  "padding": [
+   10,
+   14
+  ],
+  "fieldHeight": 26,
+  "fieldPadding": [
+   2,
+   7
+  ],
+  "fieldRadius": 4,
+  "checkbox": 16,
+  "closedField": "a small button with + instead of the field",
+  "order": "Enabled and Comment on top, then a line, then the fields",
+  "sidePanel": "on the right with Copy and Remove, only for existing entries",
+  "bottom": [
+   "Cancel",
+   "Apply",
+   "OK (accent)"
+  ],
+  "focus": "2 px accent around the field"
+ },
+ "connect": {
+  "leftWidth": 360,
+  "titleSize": 20,
+  "fieldHeight": 30,
+  "labelWidth": 84,
+  "labelFont": "strong",
+  "rowGap": 7,
+  "fields": [
+   "Connect to",
+   "Login",
+   "Password",
+   "Workspace"
+  ],
+  "rightTabs": [
+   "Saved",
+   "Neighbors"
+  ]
+ },
+ "terminal": {
+  "textSize": 13,
+  "font": "fixed",
+  "prompt": "[user@device] > in colour up"
+ }
+}

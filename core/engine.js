@@ -1159,7 +1159,7 @@
     }
     adminReach(dev) {
       return this._memo(this._c, 'adm|' + dev, () => {
-        const from = 'admin-pc', no = reason => ({ ok: false, ip: null, reason });
+        const from = 'pc-you', no = reason => ({ ok: false, ip: null, reason });
         if (!this.state.hosts[from] || !this.state.devs[dev]) return no('There is no such device.');
         const svc = this._svcRows(dev).find(r => r.name === 'winbox'), l = [...this._local(dev).keys()];
         if (!l.length) return no(`${dev} has no IP address yet.`);
