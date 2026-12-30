@@ -10,6 +10,10 @@
       "mcp__blender__search_assets",
       "mcp__blender__import_asset",
       "mcp__blender__record_trajectory_feedback"
+    ],
+    "ask": [
+      "Edit(/design.md)",
+      "Edit(/core/**)"
     ]
   },
   "disableClaudeAiConnectors": true,
@@ -22,5 +26,37 @@
     "pagespool-3d-terrain-design-for-games@synced": false,
     "pagespool-godot-game-design@synced": false,
     "superpowers@synced": false
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/read.js"
+            ],
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/network.js"
+            ],
+            "timeout": 60
+          }
+        ]
+      }
+    ]
   }
 }

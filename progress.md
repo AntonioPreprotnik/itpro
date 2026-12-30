@@ -19,10 +19,13 @@ Read at the beginning of every conversation, updated at the end of every step. S
 | 29 Dec 2026 | C#, with the network simulation running through Jint | Claude |
 | 29 Dec 2026 | Models are scripts, measured against `models/list.md` | Claude |
 | 29 Dec 2026 | Plugin `csharp-lsp` added. Plugins and connectors of the claude.ai account off in this project, no skill packs | Claude |
+| 30 Dec 2026 | Follow Anthropic's setup skill (`claude-code-setup`) as much as possible. It stays on | Person |
+| 30 Dec 2026 | From it: two hooks, `/next-step` and `/approved`, context7, questions before changes to `design.md` and `core/`. No agents | Claude |
 
 ## Known faults
 - `tools/setup.ps1` has only run with stand-ins for the Windows programs, never on a real Windows PC.
 - The connection to Godot has never been used with this project.
+- The hooks have never run on Windows.
 - The C# check (`csharp-ls`) has never run with this project.
 
 ## Tried, didn't work

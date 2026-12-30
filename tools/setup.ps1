@@ -139,6 +139,7 @@ if ($godot -and $blender) {
   $want = [ordered]@{ mcpServers = [ordered]@{
       godot   = [ordered]@{ command = 'cmd'; args = @('/c', 'npx', '-y', $GodotMcp); env = [ordered]@{ GODOT_PATH = $godot.Path } }
       blender = [ordered]@{ command = 'cmd'; args = @('/c', 'uvx', $BlenderMcp); env = [ordered]@{ BLENDER_MCP_SAFE_MODE = '1'; DISABLE_TELEMETRY = 'true' } }
+      context7 = [ordered]@{ type = 'http'; url = 'https://mcp.context7.com/mcp' }
     } } | ConvertTo-Json -Depth 6
   $have = ''; if (Test-Path $file) { $have = [IO.File]::ReadAllText($file) }
   if ($have -eq $want) { Say 'ok' 'Connections' '.mcp.json' }

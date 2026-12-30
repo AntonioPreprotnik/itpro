@@ -10,10 +10,10 @@ For Claude Code. This document says **with which tools and in which order** the 
 
 At the start of the first session, and again whenever a tool is missing or fails:
 
-1. Run `powershell -ExecutionPolicy RemoteSigned -File tools/setup.ps1` in the background and look at its output now and then: the downloads are almost 1 GB. If it is interrupted, run it again, it goes on where it stopped. When everything is there, it needs less than a minute. It checks every version, installs what is missing or too old, switches on the add-on in Blender, installs the C# check and writes `.mcp.json` for both connections.
-2. Say beforehand: "Windows will ask a few times whether a program may be installed. Click Yes." That, one restart of Claude Code, and allowing the two connections is all the person does. Never hand them a list of downloads or commands.
+1. Run `powershell -ExecutionPolicy RemoteSigned -File tools/setup.ps1` in the background and look at its output now and then: the downloads are almost 1 GB. If it is interrupted, run it again, it goes on where it stopped. When everything is there, it needs less than a minute. It checks every version, installs what is missing or too old, switches on the add-on in Blender, installs the C# check and writes `.mcp.json` for the three connections: Godot, Blender and context7.
+2. Say beforehand: "Windows will ask a few times whether a program may be installed. Click Yes." That, one restart of Claude Code, and allowing the three connections is all the person does. Never hand them a list of downloads or commands.
 3. The last line says what comes next: `READY`, `READY AFTER A RESTART`, or `NOT READY` with the names. If something is not ready, find the reason and repair it yourself. Ask only if you need a password or a decision.
-4. After the restart check both connections once: Godot with `list_projects`, Blender with `get_scene_info` (start Blender first).
+4. After the restart check the connections once: Godot with `list_projects`, Blender with `get_scene_info` (start Blender first). context7 needs no account; if it doesn't answer, go on without it.
 
 | Tool | For what | At least |
 |---|---|---|
@@ -39,6 +39,7 @@ Take the first line that fits. The cheap check always comes before the expensive
 | know whether the network does the right thing | `node test/day1.test.js` | the running game |
 | know whether the C# is right | `dotnet build --nologo -v q` | `validate` of the Godot connection, it can't check C# |
 | know the exact C# name of something in Godot | search in `GodotSharp/Api/Debug/GodotSharp.xml`, in the folder of `GODOT_PATH`, see below | your memory, the web |
+| know how to do something in Godot, Blender's Python or Jint | context7: `resolve-library-id` once, then a narrow question | reading web pages |
 | write scripts, scenes, themes, data | edit the files directly, `.tscn` and `.tres` are text | the scene tools of the connection. Only for what is hard to write as text |
 | know whether a button works or which text is shown | Godot connection: `simulate_input`, `get_ui_elements` with a filter | a screenshot |
 | see how it looks | Godot connection: `take_screenshot` | describing it from the code |
@@ -71,14 +72,14 @@ Take the first line that fits. The cheap check always comes before the expensive
 
 Everything you read stays in the conversation and is paid for again with every further message.
 
-1. **Never read these as a whole**, search in them and read only the lines you need: `GodotSharp.xml` (millions), `core/` (about 67,000 tokens), `reference/winbox/winbox-lab.js` (30,000), `design.md` (13,000), `clients.js` (11,000), `reference/screens.md` (5,500). For `design.md` use the table in section 2.
+1. **Never read these as a whole**, search in them and read only the lines you need: `GodotSharp.xml` (millions), `core/` (about 67,000 tokens), `reference/winbox/winbox-lab.js` (30,000), `design.md` (13,000), `clients.js` (11,000), `reference/screens.md` (5,500). For `design.md` use the table in section 2. A hook refuses more than 200 lines at once.
 2. **Pictures:** first test with text, then one picture at the end. The small preview is enough, `full` only when you have to judge small type. After a change one new picture, not one from every side.
 3. **Output:** show only what matters: `node test/day1.test.js | tail -1`, and the lines with `FAIL` when it isn't `all good`. Builds quiet. Long logs with a filter.
 4. **Change files, don't write them again.** No file contents in your answers.
 5. **Three tries.** If the same thing fails three times, stop, say what you tried and what you suspect.
 6. **No subagents**, unless the person asks. Never two at once on Godot or Blender, there is only one of each.
 7. **Web:** only for a gap that is named in `screens.md`, at most five searches for one screen. Write the result down there, so nobody searches twice.
-8. **One step, one conversation.** When a step was approved: update `progress.md`, commit with "Step 3: ..." as the message, push, and ask the person to type `/clear`.
+8. **One step, one conversation.** The person approves a step with `/approved`: that updates `progress.md`, commits and pushes. Then `/clear` and `/next-step`. If they say it in words, do what `.claude/skills/approved/SKILL.md` says.
 9. **Models and program in separate conversations,** when a step needs more than three new models. First the models, then `/clear`, then the program.
 10. **Answers:** what works, what doesn't, what the person has to decide. Nothing else.
 
@@ -93,6 +94,8 @@ Everything you read stays in the conversation and is paid for again with every f
 | `test/day1.test.js` | Plays day 1 without 3D | Add checks. Never remove one to make it pass |
 | `src/Network.cs` | The way from C# to the network. Knows nothing about Godot | Extend it |
 | `progress.md` | Where we are, what was decided and by whom, known faults | Yes, at the end of every step |
+| `.claude/hooks/` | Two checks that run by themselves: `read.js` keeps big files from being read whole, `network.js` runs the network test after a change to the network | Only for a real fault |
+| `.claude/skills/` | `/next-step` and `/approved`, typed by the person | Yes, but show it first |
 | `tools/setup.ps1` | Checks and installs all tools, see section 1 | Yes, when something about the setup is wrong |
 | `models/list.md` | Every model with size, grid, zero point and limit | Yes, but show new lines first |
 | `models/kit.py` | What all model scripts share, see section 1 | Extend it. Keep its checks |
@@ -122,7 +125,7 @@ Everything you read stays in the conversation and is paid for again with every f
 1. **The network core decides what works.** The 3D side tells it what is plugged in and asks what happens. Never switch on a light, open a page or give out an address on your own.
 2. **First the plan.** Before each step of section 9, say in at most ten lines what you will build, in which order, and what you are not sure about. Begin when the person agrees.
 3. **Small steps.** After each one check it, with the tool from section 1 that fits, before you go on.
-4. **Test after every change:** `node test/day1.test.js`. The last line must be `all good`.
+4. **Test after every change:** `node test/day1.test.js`. The last line must be `all good`. After a change with Edit or Write to the network or its data this runs by itself and only speaks up when something is broken.
 5. **Say what doesn't work.** Don't hide a problem behind a pretty picture.
 6. **Judge the look only through the eyes of the player,** 1.7 metres high, never from above or in the editor. Five fixed views, always the same: sitting at the desk; the office from the entrance; in the closet in front of the shelves; close to the rack; a cable in the hand in front of the wall socket. One key in the test version jumps from one to the next.
 7. **Commit only after a step was approved.** The repository is public: nothing real goes into it, no screenshots of real systems either.

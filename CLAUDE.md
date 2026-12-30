@@ -6,7 +6,7 @@ A first-person training tool, blocky, a native Windows program made with Godot (
 1. Read `progress.md`.
 2. Read sections 1 and 3 of `instructions.md`. They hold for everything: which tool when, how not to waste tokens, how to work.
 3. Read only the sections your work needs, from the tables below. Never a whole document.
-4. If `progress.md` says that step 0 is next, and the person says nothing else or only "start": do the setup in section 1 yourself, then step 0, and stop after it.
+4. If `progress.md` says that step 0 is next, and the person says nothing else, "start" or `/next-step`: do the setup in section 1 yourself, then step 0, and stop after it.
 
 **`instructions.md`, with which tools and in which order**
 
